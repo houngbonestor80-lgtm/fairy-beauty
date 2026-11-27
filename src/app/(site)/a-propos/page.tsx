@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Certificates from "@/components/Certificates";
 import FounderVideo from "@/components/FounderVideo";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
@@ -85,19 +86,15 @@ export default function About() {
 
       {CERTIFICATIONS.length > 0 && (
         <section className="certs wrap">
-          <p className="kicker label">Attestations & certifications</p>
+          <p className="kicker label">Diplômes & attestations</p>
           <h2 className="big serif" data-reveal>
-            <Lines lines={["Formée,", <em key="e">certifiée.</em>]} />
+            <Lines lines={["Formée, diplômée,", <em key="e">et ça se prouve.</em>]} />
           </h2>
-          <ul className="certs-list">
-            {CERTIFICATIONS.map((c) => (
-              <li key={c.title} data-up>
-                {c.image && <img src={c.image} alt={c.title} loading="lazy" />}
-                <b className="serif">{c.title}</b>
-                {(c.org || c.year) && <span>{[c.org, c.year].filter(Boolean).join(" · ")}</span>}
-              </li>
-            ))}
-          </ul>
+          <p className="certs-lede" data-up>
+            Germyne est titulaire du Certificat de Qualification aux Métiers en soins de beauté, délivré par l&apos;État béninois, après
+            une formation complète en institut. Voici ses documents.
+          </p>
+          <Certificates items={CERTIFICATIONS} />
         </section>
       )}
 

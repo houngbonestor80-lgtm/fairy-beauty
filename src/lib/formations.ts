@@ -107,6 +107,21 @@ export const FORMATIONS: Formation[] = [
 
 export const findFormation = (slug: string) => FORMATIONS.find((f) => f.slug === slug);
 
-/** Attestations et certifications de Germyne — la section « À propos » ne s'affiche que s'il y en a. */
-export type Certification = { title: string; org?: string; year?: string; image?: string };
-export const CERTIFICATIONS: Certification[] = [];
+/** Attestations et certifications de Germyne (photos fournies par le salon, recadrées ; date de naissance floutée). */
+export type Certification = { title: string; detail: string; org: string; year: string; image: string };
+export const CERTIFICATIONS: Certification[] = [
+  {
+    title: "Certificat de Qualification aux Métiers (CQM)",
+    detail: "Esthéticiens et spécialistes en soins de beauté",
+    org: "Ministère des Enseignements secondaire, technique et de la Formation professionnelle · République du Bénin",
+    year: "Session avril 2024",
+    image: "/certifications/cqm-2024.jpg",
+  },
+  {
+    title: "Attestation de fin de formation",
+    detail: "Maquillage, nouage de foulard, perruquerie, soins du visage, faux cils, onglerie, pédicure, manucure",
+    org: "Institut de beauté Blessing Make Up · Abomey-Calavi",
+    year: "Année 2022",
+    image: "/certifications/blessing-2022.jpg",
+  },
+];
