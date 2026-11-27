@@ -1,8 +1,9 @@
 import Link from "next/link";
+import FounderVideo from "@/components/FounderVideo";
 import Lines from "@/components/Lines";
+import Manifesto from "@/components/Manifesto";
 import Metamorphose from "@/components/Metamorphose";
 import Reels from "@/components/Reels";
-import WaxMark from "@/components/WaxMark";
 import { getServices } from "@/lib/data";
 import { FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
@@ -17,7 +18,6 @@ export default async function Home() {
   const cats = Object.entries(CATEGORIES)
     .map(([key, meta]) => ({ key, meta, n: services.filter((s) => s.category === key).length }))
     .filter((c) => c.n > 0 && c.key !== "formation");
-  const waxWords = ["Révèle ta beauté", "affirme ta confiance", "Hevié · Allansankomey", "8h – 20h, 7 jours sur 7"];
 
   return (
     <main>
@@ -50,42 +50,30 @@ export default async function Home() {
         </div>
       </header>
 
-      {/* ---------- BANDE WAX ---------- */}
-      <div className="wax" aria-hidden>
-        <div className="wax-track">
-          {[0, 1].map((k) => (
-            <div className="wax-item serif it" key={k}>
-              {waxWords.concat(waxWords).map((w, i) => (
-                <span key={i} style={{ display: "contents" }}>
-                  <span>{w}</span>
-                  <WaxMark />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      <Manifesto />
 
       <Metamorphose />
 
-      {/* ---------- LE SALON (aperçu) ---------- */}
-      <section className="about wrap">
-        <figure className="about-photo" data-parallax>
-          <img src="/images/germyne.jpg" alt="Germyne, fondatrice de Fairy Beauty" />
-          <figcaption>Germyne, fondatrice</figcaption>
-        </figure>
-        <div className="about-text">
-          <p className="kicker label">Le salon</p>
+      {/* ---------- LA FONDATRICE (présentation) ---------- */}
+      <section className="founder wrap">
+        <div className="founder-text">
+          <p className="kicker label">La fondatrice</p>
           <h2 className="big serif" data-reveal>
-            <Lines lines={["Une seule paire", "de mains, et", <em key="e">toute son attention.</em>]} />
+            <Lines lines={["Germyne,", "une seule paire de mains,", <em key="e">toute son attention.</em>]} />
           </h2>
           <p data-up>
             Chez Fairy Beauty, c&apos;est Germyne qui vous reçoit, du premier coup de pinceau à la dernière épingle du
-            gele. Un rendez-vous, c&apos;est votre créneau, rien que pour vous.
+            gele. Coiffure, maquillage, nouage : elle fait tout elle-même, et elle le fait avec passion.
           </p>
-          <div data-up>
-            <Link href="/a-propos" className="btn ghost">Découvrir Germyne <Arrow /></Link>
+          <div className="founder-cta" data-up>
+            <Link href="/a-propos" className="btn">Découvrir son histoire <Arrow /></Link>
           </div>
+        </div>
+        <div className="founder-collage">
+          <FounderVideo className="fc-video" />
+          <figure className="fc-a" data-speed="-6"><img src="/fondatrice/portrait.jpg" alt="Portrait de Germyne" loading="lazy" /></figure>
+          <figure className="fc-b" data-speed="8"><img src="/fondatrice/pied-jardin.jpg" alt="Germyne en tenue wax et gele" loading="lazy" /></figure>
+          <span className="fc-tag serif" aria-hidden>Germyne</span>
         </div>
       </section>
 

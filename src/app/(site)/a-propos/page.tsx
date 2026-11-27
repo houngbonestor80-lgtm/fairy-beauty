@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FounderVideo from "@/components/FounderVideo";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
 import Reels from "@/components/Reels";
@@ -20,7 +21,7 @@ export default function About() {
         kicker="À propos"
         lines={["Germyne,", <em key="e">la main derrière</em>, "Fairy Beauty."]}
         lede="Esthéticienne, coiffeuse et maquilleuse : une passion devenue un salon, à Hevié."
-        image="/images/germyne.jpg"
+        image="/fondatrice/pied-nuit.jpg"
         imageAlt="Germyne, fondatrice de Fairy Beauty"
       />
 
@@ -43,6 +44,22 @@ export default function About() {
             Aujourd&apos;hui, elle transmet aussi son savoir-faire : ses formations pratiques permettent à d&apos;autres
             femmes de se lancer dans le métier.
           </p>
+        </div>
+      </section>
+
+      <section className="fgal wrap">
+        <div className="fgal-head">
+          <p className="kicker label">Germyne en images</p>
+          <h2 className="big serif" data-reveal>
+            <Lines lines={["Celle qui vous", <em key="e">reçoit au salon.</em>]} />
+          </h2>
+        </div>
+        <div className="fgal-grid">
+          <FounderVideo className="fg-video" />
+          <figure className="fg-1" data-parallax><img src="/fondatrice/portrait.jpg" alt="Portrait de Germyne" loading="lazy" /></figure>
+          <figure className="fg-2" data-parallax><img src="/fondatrice/pied-jardin.jpg" alt="Germyne en tenue wax et gele orange" loading="lazy" /></figure>
+          <figure className="fg-3" data-parallax><img src="/fondatrice/noir-blanc.jpg" alt="Germyne en noir et blanc" loading="lazy" /></figure>
+          <figure className="fg-4" data-parallax><img src="/fondatrice/pied-nuit.jpg" alt="Germyne avec un éventail rouge" loading="lazy" /></figure>
         </div>
       </section>
 

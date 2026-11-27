@@ -89,6 +89,15 @@ export default function Motion() {
         });
       });
 
+      // Collage : éléments qui flottent à des vitesses différentes
+      gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
+        const sp = Number(el.dataset.speed) || 0;
+        gsap.fromTo(el, { yPercent: -sp }, {
+          yPercent: sp, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
+
       // Prestations : défilement horizontal piloté par le scroll vertical (desktop)
       mm.add("(min-width: 861px)", () => {
         const track = document.querySelector<HTMLElement>(".hscroll-track");
