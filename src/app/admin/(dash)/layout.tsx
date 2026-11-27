@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DEMO } from "@/lib/data";
 import { supabaseServer } from "@/lib/supabase/server";
 import { signOut } from "../actions";
+import LiveAlerts from "./LiveAlerts";
 import Nav from "./Nav";
 import "../admin.css";
 
@@ -46,6 +47,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
         )}
         {children}
       </div>
+      {!DEMO && <LiveAlerts />}
     </div>
   );
 }

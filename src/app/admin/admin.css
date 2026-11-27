@@ -113,3 +113,46 @@ body:has(.ad)::after, body:has(.ad-login)::after { display: none; }
   .ad-bk { grid-template-columns: auto 1fr; }
   .ad-bk-act { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
 }
+
+/* ---------- Nouveau rendez-vous ---------- */
+.ad-narrow { max-width: 720px; }
+.ad-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ad-form .full { grid-column: 1 / -1; }
+.ad-form label span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.ad-form input:not([type=checkbox]), .ad-form select, .ad-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--bd); border-radius: 8px; background: #fff; font: inherit; }
+.ad-form input:focus, .ad-form select:focus, .ad-form textarea:focus { outline: 2px solid var(--wine); outline-offset: -1px; }
+.ad-check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.ad-success p.serif { font-size: 30px; margin-bottom: 6px; }
+.ad-success .ad-inline { margin-top: 18px; }
+@media (max-width: 640px) { .ad-form { grid-template-columns: 1fr; } }
+
+/* ---------- Clientes ---------- */
+.ad-table { display: grid; overflow-x: auto; }
+.ad-tr { display: grid; grid-template-columns: minmax(190px, 1.6fr) 70px 70px 120px 170px minmax(140px, 1fr) 100px; gap: 12px; align-items: center; padding: 12px 6px; border-bottom: 1px solid var(--bd); font-size: 14px; min-width: 900px; }
+.ad-tr b { display: block; }
+.ad-tr small { color: var(--mut); font-size: 12px; }
+.ad-th { font-size: 12px; color: var(--mut); font-weight: 600; }
+
+/* ---------- Statistiques ---------- */
+.ad-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 200px; align-items: end; }
+.ad-bars > div { height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 4px; }
+.ad-bars i { align-self: end; display: block; min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #e3b9c2, var(--wine)); }
+.ad-bars .today i { background: linear-gradient(180deg, #f0d39a, #b8893f); }
+.ad-bars small { font-size: 10px; color: var(--mut); text-align: center; }
+.ad-bars.small { height: 160px; }
+.ad-hbars { list-style: none; display: grid; gap: 10px; }
+.ad-hbars li { display: grid; grid-template-columns: 1fr 2fr 30px; gap: 10px; align-items: center; font-size: 14px; }
+.ad-hbars i { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--wine), #e3b9c2); }
+
+/* ---------- Alertes en direct ---------- */
+.ad-toasts { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: grid; gap: 10px; }
+.ad-toast { display: grid; gap: 2px; background: var(--ink); color: var(--cream); padding: 14px 18px; border-radius: 12px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(232,196,124,.4); animation: toastIn .5s cubic-bezier(.22,1,.36,1); min-width: 260px; }
+.ad-toast b { color: #e8c47c; font-size: 13px; }
+.ad-toast span { font-size: 14px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+
+/* Touche « Féerie » : titres en nacre */
+.ad-head h1 em { background: linear-gradient(100deg,#c9577a 0%,#b8893f 28%,#e0957a 50%,#c9577a 72%,#b8893f 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nacre 9s linear infinite; padding-right: .12em; }
+.ad-nav a[href="/admin/nouveau"] { color: #e8c47c; font-weight: 600; }
+.ad-nav a[href="/admin/nouveau"].on { color: var(--ink); }
+.ad-logo { white-space: nowrap; }

@@ -5,8 +5,11 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   ["/admin", "Aujourd'hui"],
+  ["/admin/nouveau", "+ Nouveau rendez-vous"],
   ["/admin/agenda", "Agenda"],
   ["/admin/reservations", "Réservations"],
+  ["/admin/clientes", "Clientes"],
+  ["/admin/statistiques", "Statistiques"],
   ["/admin/prestations", "Prestations & prix"],
   ["/admin/horaires", "Horaires & fermetures"],
 ];

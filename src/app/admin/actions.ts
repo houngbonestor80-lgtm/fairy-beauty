@@ -100,3 +100,37 @@ export async function signOut() {
   }
   redirect("/admin/login");
 }
+
+// ---------- Rendez-vous saisi par le salon (appel, WhatsApp, passage) ----------
+export type NewBookingState = { ok?: boolean; error?: string; ref?: string };
+
+export async function createBookingAdmin(_: NewBookingState, fd: FormData): Promise<NewBookingState> {
+  if (DEMO) return { error: "Mode démo : branchez Supabase pour enregistrer." };
+  const service = String(fd.get("service") ?? "");
+  const day = String(fd.get("day") ?? "");
+  const time = String(fd.get("time") ?? "");
+  const name = String(fd.get("name") ?? "").trim();
+  const phone = String(fd.get("phone") ?? "").replace(/[\s.-]/g, "");
+  const note = String(fd.get("note") ?? "").trim() || null;
+  const status = fd.get("status") === "pending" ? "pending" : "confirmed";
+  if (!service || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^\d{2}:\d{2}$/.test(time)) return { error: "Choisissez la prestation, le jour et l'heure." };
+  if (name.length < 2) return { error: "Indiquez le nom de la cliente." };
+  if (!/^\+?\d{8,14}$/.test(phone)) return { error: "Numéro invalide (8 chiffres minimum)." };
+
+  const db = await sb();
+  const { data: s } = await db.from("services").select("duration_min, price_fcfa").eq("id", service).single();
+  if (!s) return { error: "Prestation introuvable." };
+  const start = localToDate(day, time);
+  const end = new Date(start.getTime() + s.duration_min * 60000);
+  const { data, error } = await db
+    .from("bookings")
+    .insert({ service_id: service, starts_at: start.toISOString(), ends_at: end.toISOString(), client_name: name, client_phone: phone, note, status, price_fcfa: s.price_fcfa })
+    .select("ref")
+    .single();
+  if (error) {
+    if (error.code === "23P01") return { error: "Ce créneau chevauche un rendez-vous déjà pris. Choisissez une autre heure." };
+    return { error: "Enregistrement impossible : " + error.message };
+  }
+  revalidatePath("/admin", "layout");
+  return { ok: true, ref: data.ref };
+}
