@@ -12,13 +12,14 @@ type Props = {
   categories: { key: string; label: string }[];
   closedDays: number[];
   initialSlug?: string;
+  side?: React.ReactNode;
 };
 
 const DAYS_AHEAD = 21;
 const dayLabel = (d: string) =>
   new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")).replace(".", "");
 
-export default function Booking({ services, categories, closedDays, initialSlug }: Props) {
+export default function Booking({ services, categories, closedDays, initialSlug, side }: Props) {
   const initial = services.find((s) => s.slug === initialSlug);
   const [cat, setCat] = useState(initial?.category ?? categories[0]?.key);
   const [service, setService] = useState<Service | undefined>(initial);
@@ -110,7 +111,10 @@ export default function Booking({ services, categories, closedDays, initialSlug 
             <Link className="btn ghost" href="/">Retour au site</Link>
           </div>
         </section>
-        <Ticket service={service} when={when} refCode={done.ref} />
+        <div className="rz-side">
+          <Ticket service={service} when={when} refCode={done.ref} />
+          {side}
+        </div>
       </div>
     );
   }
@@ -238,7 +242,10 @@ export default function Booking({ services, categories, closedDays, initialSlug 
         </div>
       </section>
 
-      <Ticket service={service} when={when ?? (day ? longDate(localToDate(day, "12:00")) : undefined)} />
+      <div className="rz-side">
+        <Ticket service={service} when={when ?? (day ? longDate(localToDate(day, "12:00")) : undefined)} />
+        {side}
+      </div>
     </div>
   );
 }

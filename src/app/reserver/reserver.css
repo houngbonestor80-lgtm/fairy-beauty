@@ -51,8 +51,11 @@
 .err { background: #fbe3e3; color: #8a1c2b; padding: 12px 14px; border-radius: 4px; font-size: 14px; }
 
 /* Ticket */
+.rz-side { position: sticky; top: 30px; display: grid; gap: 22px; }
+.rz-reels .label { color: var(--wine); margin-bottom: 10px; display: block; }
+.rz-more { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--wine); font-weight: 600; }
 .ticket {
-  position: sticky; top: 30px; background: var(--ink); color: var(--cream); border-radius: 6px; padding: 26px;
+  position: relative; background: var(--ink); color: var(--cream); border-radius: 6px; padding: 26px;
 }
 .ticket-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px dashed rgba(243,233,220,.25); }
 .ticket-top .serif { font-size: 22px; }
@@ -73,7 +76,7 @@
 
 @media (max-width: 960px) {
   .rz-grid { grid-template-columns: 1fr; }
-  .ticket { position: relative; top: 0; }
+  .rz-side { position: relative; top: 0; }
   .days { grid-template-columns: repeat(4, 1fr); }
   .form { grid-template-columns: 1fr; }
 }

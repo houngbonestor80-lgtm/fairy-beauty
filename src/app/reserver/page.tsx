@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getHours, getServices } from "@/lib/data";
 import { CATEGORIES } from "@/lib/salon";
+import Reels from "@/components/Reels";
+import { pick } from "@/lib/realisations";
 import Booking from "./Booking";
 import "./reserver.css";
 
@@ -28,6 +30,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         categories={cats}
         closedDays={hours.filter((h) => !h.is_open).map((h) => h.weekday)}
         initialSlug={service}
+        side={
+          <div className="rz-reels">
+            <p className="label">Vu au salon</p>
+            <Reels items={pick("v15", "v21", "v14")} variant="mini" />
+            <Link href="/realisations" className="rz-more">Toutes les réalisations →</Link>
+          </div>
+        }
       />
     </main>
   );

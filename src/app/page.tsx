@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Motion from "@/components/Motion";
+import Reels from "@/components/Reels";
+import SiteNav from "@/components/SiteNav";
+import { pick } from "@/lib/realisations";
 import Lines from "@/components/Lines";
 import WaxMark from "@/components/WaxMark";
 import { getServices } from "@/lib/data";
@@ -8,6 +11,7 @@ import { CATEGORIES, SALON, formatDuration, waLink } from "@/lib/salon";
 export const revalidate = 300;
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
+
 
 export default async function Home() {
   const services = await getServices();
@@ -21,22 +25,7 @@ export default async function Home() {
     <main>
       <Motion />
 
-      <nav className="nav" aria-label="Navigation principale">
-        <Link href="/" className="brand serif">
-          Fairy <em>Beauty</em>
-        </Link>
-        <ul>
-          <li><a href="#salon">Le salon</a></li>
-          <li><a href="#prestations">Prestations</a></li>
-          <li><a href="#galerie">Galerie</a></li>
-          <li><a href="#formations">Formations</a></li>
-          <li><a href="#venir">Venir</a></li>
-        </ul>
-        <span style={{ width: 160 }} />
-      </nav>
-      <Link href="/reserver" className="btn nav-cta">
-        Réserver <Arrow />
-      </Link>
+      <SiteNav home />
 
       {/* ---------- HERO ---------- */}
       <header className="hero">
@@ -157,35 +146,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------- GALERIE ---------- */}
-      <section id="galerie" className="gallery wrap">
-        <div className="gallery-head">
+      {/* ---------- RÉALISATIONS ---------- */}
+      <section id="galerie" className="gallery">
+        <div className="gallery-head wrap">
           <div>
-            <p className="kicker label">Galerie</p>
+            <p className="kicker label">Réalisations</p>
             <h2 className="big serif" data-reveal>
-              <Lines lines={["Sorti du salon,", <em key="e">vu en ville.</em>]} />
+              <Lines lines={["Sorties du salon,", <em key="e">filmées sur place.</em>]} />
             </h2>
           </div>
-          <a className="btn ghost" href={waLink("Bonjour Fairy Beauty ! J'ai vu vos réalisations sur le site.")} target="_blank" rel="noreferrer">
-            Plus de photos sur WhatsApp <Arrow />
-          </a>
+          <Link className="btn ghost" href="/realisations">
+            Voir tout le book <Arrow />
+          </Link>
         </div>
-        <div className="gallery-grid">
-          {[
-            ["g1", "/images/maquillage-glam.jpg", "Maquillage glam"],
-            ["g2", "/images/manucure-french.jpg", "French mains & pieds"],
-            ["g3", "/images/nail-art.jpg", "Nail art"],
-            ["g4", "/images/soin-visage.jpg", "Soin du visage"],
-            ["g5", "/images/maquillage-mariage.jpg", "Mariée & gele"],
-            ["g6", "/images/pinceaux.jpg", "Make-up"],
-            ["g7", "/images/pedicure.jpg", "Pédicure"],
-          ].map(([c, src, cap]) => (
-            <figure className={`g ${c}`} key={c} data-parallax>
-              <img src={src} alt={cap} loading="lazy" />
-              <figcaption>{cap}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <Reels items={pick("v16", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
       </section>
 
       {/* ---------- FORMATIONS ---------- */}

@@ -30,17 +30,21 @@ export type Service = {
 };
 
 export const CATEGORIES: Record<string, { label: string; image: string; line: string }> = {
+  coiffure: { label: "Coiffure & perruques", image: "/realisations/v16.jpg", line: "Pose de perruque, boucles, chignons de mariée." },
   visage: { label: "Soins du visage", image: "/images/soin-visage.jpg", line: "Une peau nette, un teint qui respire." },
   maquillage: { label: "Maquillage", image: "/images/pinceaux.jpg", line: "Du naturel au glam, pour chaque grand jour." },
   ongles: { label: "Mains & pieds", image: "/images/manucure-french.jpg", line: "French, nail art, pédicure : le détail qui change tout." },
   corps: { label: "Soins du corps", image: "/images/pedicure.jpg", line: "Gommage, massage : le temps de souffler." },
   regard: { label: "Regard", image: "/images/maquillage-glam.jpg", line: "Cils et sourcils redessinés." },
   epilation: { label: "Épilation", image: "/images/maquillage-mariage.jpg", line: "À la cire, en douceur." },
-  foulard: { label: "Nouage de foulard", image: "/images/germyne.jpg", line: "Gele et foulards noués pour vos cérémonies." },
+  foulard: { label: "Nouage de foulard", image: "/realisations/p01.jpg", line: "Gele et foulards noués pour vos cérémonies." },
   formation: { label: "Formations", image: "/images/nail-art.jpg", line: "Apprendre le métier, repartir certifiée." },
 };
 
 const raw: [string, string, string, string, number, boolean][] = [
+  ["pose-perruque", "coiffure", "Pose de perruque", "Pose, coupe et mise en forme de votre perruque.", 60, true],
+  ["coiffure-mise-en-plis", "coiffure", "Coiffure & mise en plis", "Boucles, ondulations, lissage, baby hair.", 90, true],
+  ["chignon-mariee", "coiffure", "Chignon de mariée", "Chignon travaillé, fleurs et accessoires. Essai conseillé.", 120, true],
   ["nettoyage-peau", "visage", "Nettoyage de peau", "Nettoyage en profondeur, gommage et masque adapté à votre peau.", 60, true],
   ["soin-anti-taches", "visage", "Soin anti-taches", "Soin ciblé pour unifier le teint.", 75, true],
   ["maquillage-naturel", "maquillage", "Maquillage naturel", "Teint frais, regard soigné, pour le quotidien ou un rendez-vous.", 45, true],
