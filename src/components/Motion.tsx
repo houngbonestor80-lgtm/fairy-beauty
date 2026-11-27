@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -9,7 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Toute la mise en mouvement de la page d'accueil. */
 export default function Motion() {
+  const path = usePathname();
   useEffect(() => {
+    const has = (sel: string) => document.querySelector(sel) !== null;
+    window.scrollTo(0, 0);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
@@ -21,6 +25,8 @@ export default function Motion() {
 
     const ctx = gsap.context(() => {
       // Entrée : le mot s'ouvre, le portrait monte
+      const mm = gsap.matchMedia();
+      if (has(".hero")) {
       const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
       intro
         .from(".hero-word .l", { yPercent: 110, duration: 1.4 })
@@ -29,7 +35,6 @@ export default function Motion() {
         .from(".hero-meta > *", { y: 20, opacity: 0, stagger: 0.1, duration: 1 }, "<0.5");
 
       // Geste signature : au scroll, le mot s'écarte et le portrait remplit l'écran
-      const mm = gsap.matchMedia();
       mm.add({ desk: "(min-width: 861px)", mob: "(max-width: 860px)" }, (c) => {
         const desk = c.conditions?.desk;
         const tl = gsap.timeline({
@@ -46,7 +51,10 @@ export default function Motion() {
           .from(".hero-claim .line-mask > span", { yPercent: 105, stagger: 0.08 }, 0.6);
       });
 
+      }
+
       // Bande wax infinie qui accélère avec le scroll
+      if (has(".wax-track")) {
       const wax = gsap.to(".wax-track", { xPercent: -50, repeat: -1, duration: 28, ease: "none" });
       ScrollTrigger.create({
         onUpdate: (self) => {
@@ -55,6 +63,7 @@ export default function Motion() {
           gsap.to(wax, { timeScale: 1, duration: 1.2, delay: 0.3 });
         },
       });
+      }
 
       // Titres révélés ligne par ligne
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -93,13 +102,13 @@ export default function Motion() {
       });
 
       // Formation : liste qui s'aligne
-      gsap.from(".formation li", {
+      if (has(".formation li")) gsap.from(".formation li", {
         x: 60, opacity: 0, stagger: 0.12, duration: 1, ease: "expo.out",
         scrollTrigger: { trigger: ".formation ol", start: "top 80%" },
       });
 
       // Pied de page : le nom remonte
-      gsap.from(".foot .mega .line-mask > span", {
+      if (has(".foot .mega")) gsap.from(".foot .mega .line-mask > span", {
         yPercent: 100, stagger: 0.06, duration: 1.2, ease: "expo.out",
         scrollTrigger: { trigger: ".foot", start: "top 90%" },
       });
@@ -120,7 +129,7 @@ export default function Motion() {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [path]);
 
   return null;
 }

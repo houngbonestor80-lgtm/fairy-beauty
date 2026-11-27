@@ -12,6 +12,14 @@ export const SALON = {
   tz: "Africa/Porto-Novo",
 };
 
+export const PAGES = [
+  ["/a-propos", "À propos"],
+  ["/prestations", "Prestations"],
+  ["/realisations", "Réalisations"],
+  ["/formations", "Formations"],
+  ["/contact", "Contact"],
+] as const;
+
 export const waLink = (text: string) =>
   `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(text)}`;
 

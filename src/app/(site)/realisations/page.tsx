@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reels from "@/components/Reels";
-import SiteNav from "@/components/SiteNav";
 import { REALISATIONS } from "@/lib/realisations";
 import { waLink } from "@/lib/salon";
 
@@ -15,7 +14,6 @@ export default function Page() {
   const videos = REALISATIONS.filter((r) => r.kind === "video").length;
   return (
     <main className="rp">
-      <SiteNav />
       <header className="rp-head">
         <p className="kicker label">Réalisations</p>
         <h1 className="serif rp-title">
@@ -44,10 +42,6 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="foot">
-        <span>© {new Date().getFullYear()} Fairy Beauty · Hevié, Bénin</span>
-        <Link href="/">Retour à l&apos;accueil</Link>
-      </footer>
     </main>
   );
 }
