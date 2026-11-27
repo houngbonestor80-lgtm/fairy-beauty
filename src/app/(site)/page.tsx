@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Lines from "@/components/Lines";
+import Metamorphose from "@/components/Metamorphose";
 import Reels from "@/components/Reels";
 import WaxMark from "@/components/WaxMark";
 import { getServices } from "@/lib/data";
@@ -64,6 +65,8 @@ export default async function Home() {
           ))}
         </div>
       </div>
+
+      <Metamorphose />
 
       {/* ---------- LE SALON (aperçu) ---------- */}
       <section className="about wrap">
