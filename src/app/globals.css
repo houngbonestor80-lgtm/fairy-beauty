@@ -750,3 +750,12 @@ html.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
 /* boutons fixes lisibles sur la nuit comme sur le jour */
 .nav-cta, .burger { box-shadow: 0 0 0 1px rgba(252,247,242,.4), 0 10px 30px -12px rgba(0,0,0,.5); }
+
+/* Hero : titre doré de secours si la carte graphique n'est pas disponible */
+.fh-fallback { display: none; position: absolute; z-index: 2; left: 0; right: 0; top: 44%; transform: translateY(-50%); text-align: center; font-size: clamp(64px, 14vw, 240px); line-height: .9; letter-spacing: -.03em; font-weight: 600;
+  background: linear-gradient(100deg, #e8c47c 0%, #fff3e2 25%, #f2a7b5 45%, #e8c47c 65%, #fff3e2 85%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nacre 7s linear infinite; filter: drop-shadow(0 0 24px rgba(232,196,124,.35)); }
+.fh-fallback em { font-style: italic; padding-right: .1em; }
+.fh-fallback { padding-bottom: .18em; }
+.no-gl .fh-fallback { display: block; }
+.no-gl .fh-dust { display: none; }
+@media (max-width: 700px) { .fh-fallback { top: 40%; } .fh-fallback em { display: block; } }

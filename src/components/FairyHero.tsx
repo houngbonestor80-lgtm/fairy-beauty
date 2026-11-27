@@ -31,7 +31,15 @@ export default function FairyHero() {
 
       let W = el.clientWidth, H = window.innerHeight;
       const DPR = Math.min(window.devicePixelRatio || 1, 2);
-      const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: "high-performance" });
+      } catch {
+        el.classList.add("no-gl"); // pas de WebGL : titre doré de secours
+        return;
+      }
+      const onLost = (e: Event) => { e.preventDefault(); el.classList.add("no-gl"); };
+      cv.addEventListener("webglcontextlost", onLost);
       renderer.setPixelRatio(DPR);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -1000, 1000);
@@ -162,10 +170,12 @@ export default function FairyHero() {
       let visible = true;
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) loop(); });
       io.observe(el);
+      const onVis = () => { if (!document.hidden && visible && !raf) loop(); };
+      document.addEventListener("visibilitychange", onVis);
       const clock = new THREE.Clock();
       const loop = () => {
         raf = 0;
-        if (!visible || disposed) return;
+        if (!visible || disposed || document.hidden) return;
         uniforms.uTime.value = clock.getElapsedTime();
         if (mT.x > 5000) mouse.set(9999, 9999);
         else { if (mouse.x > 5000) mouse.copy(mT); mouse.lerp(mT, 0.12); }
@@ -198,7 +208,10 @@ export default function FairyHero() {
         el.removeEventListener("pointermove", onMove);
         el.removeEventListener("pointerleave", onLeave);
         el.removeEventListener("touchend", onLeave);
+        document.removeEventListener("visibilitychange", onVis);
+        cv.removeEventListener("webglcontextlost", onLost);
         geo.dispose(); mat.dispose(); renderer.dispose();
+        renderer.forceContextLoss(); // libère vraiment la carte graphique (limite ~16 contextes par navigateur)
       });
     })();
 
@@ -219,6 +232,7 @@ export default function FairyHero() {
           <video className="fg" src="/realisations/v03.mp4" poster="/realisations/v03.jpg" muted loop playsInline preload="metadata" />
         </div>
         <canvas className="fh-dust" ref={canvas} aria-hidden />
+        <p className="fh-fallback serif" aria-hidden>Fairy <em>Beauty</em></p>
         <span ref={font} className="serif fh-font" aria-hidden>Fairy</span>
         <h1 className="sr">Fairy Beauty, salon d&apos;esthétique à Hevié</h1>
         <div className="fh-tag">
