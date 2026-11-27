@@ -123,7 +123,18 @@ export default function FairyDust() {
       }, fine ? 90 : 160);
     }
 
+    // À l'arrivée sur une page : la poussière s'envole du titre
+    const burst = window.setTimeout(() => {
+      const t = document.querySelector<HTMLElement>(".ph-title, .rp-title");
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) return;
+      for (let i = 0; i < 90; i++) spawn(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 1.1);
+      kick();
+    }, 900);
+
     return () => {
+      clearTimeout(burst);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);

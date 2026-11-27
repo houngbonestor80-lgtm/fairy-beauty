@@ -673,3 +673,67 @@ html.menu-open { overflow: hidden; }
   .fgal-grid > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 3/4; }
   .fg-video { grid-column: 1 / -1 !important; aspect-ratio: 4/5; }
 }
+
+/* =================== FÉERIE =================== */
+/* Hero : poussière de fée */
+.fhero { position: relative; height: 340vh; background: #0d0610; color: var(--pearl); }
+.fh-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.fh-dust { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+.fh-font { position: absolute; visibility: hidden; font-weight: 600; }
+.fh-aura { position: absolute; inset: -20%; z-index: 0; filter: blur(40px); animation: aura 18s ease-in-out infinite alternate;
+  background: radial-gradient(40% 35% at 30% 40%, rgba(201,87,122,.28), transparent 70%), radial-gradient(35% 30% at 70% 60%, rgba(184,137,63,.22), transparent 70%), radial-gradient(30% 30% at 55% 30%, rgba(120,70,160,.20), transparent 70%); }
+@keyframes aura { to { transform: rotate(14deg) scale(1.12) translate(3%, -2%); } }
+.fh-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 2s; background: radial-gradient(45% 22% at 50% 44%, rgba(232,196,124,.18), transparent 70%); }
+.fh-glow.on { opacity: 1; }
+.fh-reveal { position: absolute; inset: 0; z-index: 1; clip-path: circle(0% at 50% 50%); }
+.fh-reveal .bg { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; filter: blur(34px) saturate(1.3) brightness(.8); }
+.fh-reveal .fg { position: absolute; left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); object-fit: cover; box-shadow: 0 0 120px rgba(0,0,0,.4); }
+.fh-reveal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,6,16,.75), rgba(13,6,16,.15) 55%, transparent), linear-gradient(180deg, transparent 50%, rgba(13,6,16,.5)); }
+.fh-tag { position: absolute; z-index: 3; left: 0; right: 0; bottom: 8vh; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.fh-tag small { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #e8c47c; }
+.fh-tag p { font-size: clamp(15px, 1.3vw, 18px); color: #e9dcd6; max-width: 520px; padding: 0 20px; }
+.fh-tag .btn { --bg: var(--pearl); --fg: var(--ink); }
+.fh-claim { position: absolute; z-index: 3; left: var(--pad); bottom: 16vh; max-width: 1000px; font-size: clamp(44px, 7.4vw, 124px); line-height: .92; letter-spacing: -.035em; opacity: 0; color: var(--pearl); }
+.fh-claim .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.fh-claim .ln > span { display: inline-block; transform: translateY(105%); }
+.fh-claim em { background: var(--nacre); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nacre 9s linear infinite; padding-right: .12em; }
+.fh-hint { position: absolute; z-index: 3; right: var(--pad); bottom: 4vh; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #cdbdb5; display: flex; align-items: center; gap: 10px; }
+.fh-hint i { width: 1px; height: 38px; background: currentColor; transform-origin: top; animation: drip 2.2s var(--ease) infinite; }
+@media (max-width: 700px) { .fh-reveal .fg { width: 100%; height: 100%; left: 0; transform: none; } .fh-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fhero { height: auto; } .fh-stage { position: relative; } .fh-claim { opacity: 1; position: relative; left: auto; bottom: auto; padding: 0 var(--pad) 60px; } .fh-claim .ln > span { transform: none; } }
+
+/* Passage nuit → jour */
+.day { position: relative; z-index: 5; background: var(--pearl); border-radius: 36px 36px 0 0; margin-top: -6vh; }
+
+/* Cartes holographiques */
+[data-holo] { transform-style: preserve-3d; transition: transform .5s var(--ease), box-shadow .5s var(--ease); will-change: transform; }
+[data-holo]:hover { box-shadow: 0 40px 80px -45px rgba(122,26,53,.7); }
+.holo { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; mix-blend-mode: color-dodge; transition: opacity .4s; border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 35%),
+    linear-gradient(115deg, transparent 20%, rgba(242,167,181,.55) 35%, rgba(232,196,124,.55) 45%, rgba(160,200,255,.45) 55%, transparent 70%);
+  background-size: 100% 100%, 250% 250%; background-position: center, var(--mx, 50%) var(--my, 50%); }
+[data-holo]:hover .holo { opacity: 1; }
+
+/* Accueil : sortilèges */
+.spells { padding-block: clamp(90px, 13vw, 170px); }
+.spells-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+.spell { position: relative; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; color: #fff; display: block; }
+.spell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1s var(--ease); }
+.spell:hover img { transform: scale(1.12); }
+.spell::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 45%, rgba(42,16,32,.86)); }
+.spell-txt { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 18px; display: grid; gap: 4px; transform: translateZ(40px); }
+.spell-txt small { font-size: 11px; letter-spacing: .2em; color: #e8c47c; }
+.spell-txt b { font-size: clamp(24px, 2.2vw, 34px); font-weight: 400; line-height: 1; }
+.spell-txt span { font-size: 13px; font-weight: 600; color: #f3e4dc; }
+@media (max-width: 960px) { .spells-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .spells-grid { gap: 10px; } .spell { border-radius: 16px; } .spell-txt { left: 12px; right: 12px; bottom: 12px; } }
+.cat .holo { z-index: 0; }
+
+/* Rideau entre les pages */
+.curtain { position: fixed; inset: 0; z-index: 300; pointer-events: none; background: #0d0610; clip-path: inset(0 0 0 0); display: grid; place-items: center; animation: curtainUp 1.1s cubic-bezier(.76,0,.24,1) .15s forwards; }
+.curtain-line { width: 0; height: 1px; background: linear-gradient(90deg, transparent, #e8c47c, transparent); animation: line .7s var(--ease) forwards; }
+@keyframes line { to { width: 60vw; } }
+@keyframes curtainUp { to { clip-path: inset(0 0 100% 0); } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+/* boutons fixes lisibles sur la nuit comme sur le jour */
+.nav-cta, .burger { box-shadow: 0 0 0 1px rgba(252,247,242,.4), 0 10px 30px -12px rgba(0,0,0,.5); }

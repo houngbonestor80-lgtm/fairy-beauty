@@ -36,7 +36,7 @@ export default async function Prestations() {
 
       <section className="cats wrap">
         {cats.map(({ key, c, n, from }, i) => (
-          <Link key={key} href={`/prestations/${key}`} className={`cat ${i === 0 ? "cat-big" : i === 1 ? "cat-tall" : ""}`} data-up>
+          <Link key={key} href={`/prestations/${key}`} className={`cat ${i === 0 ? "cat-big" : i === 1 ? "cat-tall" : ""}`} data-holo data-up>
             <figure><img src={c.image} alt="" loading={i < 3 ? "eager" : "lazy"} /></figure>
             <div className="cat-body">
               <span className="cat-num serif">{String(i + 1).padStart(2, "0")}</span>

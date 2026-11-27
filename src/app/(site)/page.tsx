@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FairyHero from "@/components/FairyHero";
 import FounderVideo from "@/components/FounderVideo";
 import Lines from "@/components/Lines";
 import Manifesto from "@/components/Manifesto";
@@ -7,7 +8,7 @@ import Reels from "@/components/Reels";
 import { getServices } from "@/lib/data";
 import { FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
-import { CATEGORIES, SALON } from "@/lib/salon";
+import { CATEGORIES } from "@/lib/salon";
 
 export const revalidate = 300;
 
@@ -21,35 +22,9 @@ export default async function Home() {
 
   return (
     <main>
-      {/* ---------- HERO ---------- */}
-      <header className="hero">
-        <div className="hero-stage">
-          <h1 className="hero-word serif" aria-label="Fairy Beauty">
-            <span className="l">Fairy</span>
-            <span className="r">Beauty</span>
-          </h1>
-          <div className="hero-frame">
-            <img src="/photos/hero-gele.jpg" alt="Femme portant un foulard noué aux couleurs vives" />
-          </div>
-          <div className="hero-veil" />
-          <p className="hero-claim serif">
-            <Lines lines={[<>Ton grand jour,</>, <>ta coiffure, ton teint :</>, <em key="e">on s&apos;en occupe.</em>]} />
-          </p>
-          <div className="hero-meta">
-            <p>
-              Salon d&apos;esthétique à {SALON.city}, quartier {SALON.district}. Coiffure, maquillage, ongles, soins,
-              nouage de gele et formations.
-            </p>
-            <span className="scroll-hint label"><i /> Défiler</span>
-            <p className="tag serif">
-              Révèle ta beauté,
-              <br />
-              <em>affirme ta confiance.</em>
-            </p>
-          </div>
-        </div>
-      </header>
+      <FairyHero />
 
+      <div className="day">
       <Manifesto />
 
       <Metamorphose />
@@ -91,30 +66,27 @@ export default async function Home() {
         <Reels items={pick("v16", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
       </section>
 
-      {/* ---------- PRESTATIONS (index) ---------- */}
-      <section className="index">
-        <div className="index-head wrap">
-          <p className="kicker label">Prestations</p>
-          <h2 className="big serif" data-reveal>
-            <Lines lines={["Tout ce qu'on fait,", <em key="e">en un coup d&apos;œil.</em>]} />
-          </h2>
-        </div>
-        <ol className="index-list">
+      {/* ---------- PRESTATIONS : cartes holographiques ---------- */}
+      <section className="spells wrap">
+        <p className="kicker label">Les univers</p>
+        <h2 className="big serif" data-reveal>
+          <Lines lines={["Choisissez votre", <em key="e">sortilège.</em>]} />
+        </h2>
+        <div className="spells-grid">
           {cats.map((c, i) => (
-            <li key={c.key} data-up>
-              <Link href={`/prestations/${c.key}`}>
-                <span className="i-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="i-name serif">{c.meta.label}</span>
-                <span className="i-line">{c.meta.line}</span>
-                <span className="i-n">{c.n} prestation{c.n > 1 ? "s" : ""} →</span>
-                <img className="i-img" src={c.meta.image} alt="" loading="lazy" />
-              </Link>
-            </li>
+            <Link key={c.key} href={`/prestations/${c.key}`} className="spell" data-holo data-up>
+              <img src={c.meta.image} alt="" loading="lazy" />
+              <span className="spell-txt">
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                <b className="serif">{c.meta.label}</b>
+                <span>{c.n} prestation{c.n > 1 ? "s" : ""} →</span>
+              </span>
+            </Link>
           ))}
-        </ol>
-        <div className="wrap index-cta">
+        </div>
+        <div className="index-cta">
           <Link href="/reserver" className="btn">Réserver un créneau <Arrow /></Link>
-          <Link href="/prestations" className="btn ghost">Voir les prestations <Arrow /></Link>
+          <Link href="/prestations" className="btn ghost">Toutes les prestations <Arrow /></Link>
         </div>
       </section>
 
@@ -143,6 +115,7 @@ export default async function Home() {
           <Link href="/contact" className="btn">Adresse & contact <Arrow /></Link>
         </div>
       </section>
+      </div>
     </main>
   );
 }
