@@ -3,13 +3,13 @@ import Link from "next/link";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
 import Reels from "@/components/Reels";
-import ServicesRail from "@/components/ServicesRail";
 import { getServices } from "@/lib/data";
 import { pick } from "@/lib/realisations";
+import { CATEGORIES, formatPrice } from "@/lib/salon";
 
 export const metadata: Metadata = {
   title: "Prestations · Fairy Beauty",
-  description: "Coiffure, maquillage, ongles, soins du visage et du corps, nouage de gele : toutes les prestations du salon Fairy Beauty à Hevié.",
+  description: "Coiffure, maquillage, gele, soins du visage et du corps, ongles, cils : toutes les prestations du salon Fairy Beauty à Hevié.",
 };
 export const revalidate = 300;
 
@@ -17,15 +17,35 @@ const Arrow = () => <span className="arr" aria-hidden>→</span>;
 
 export default async function Prestations() {
   const services = await getServices();
+  const cats = Object.entries(CATEGORIES)
+    .filter(([k]) => k !== "formation")
+    .map(([key, c]) => {
+      const items = services.filter((s) => s.category === key);
+      const min = Math.min(...items.map((s) => s.price_fcfa ?? Infinity));
+      return { key, c, n: items.length, from: Number.isFinite(min) ? formatPrice({ price_fcfa: min, price_from: true }) : null };
+    })
+    .filter((x) => x.n > 0);
+
   return (
     <main>
       <PageHead
         kicker="Prestations"
-        lines={["Choisissez,", <em key="e">réservez en ligne.</em>]}
-        lede="Chaque prestation affiche sa durée. Vous choisissez un créneau libre, Germyne confirme sur WhatsApp, et vous réglez au salon."
+        lines={["Huit univers,", <em key="e">une seule adresse.</em>]}
+        lede="Choisissez un univers pour voir le détail des prestations, les durées et les tarifs, puis réservez votre créneau en ligne."
       />
-      <section className="services">
-        <ServicesRail services={services} />
+
+      <section className="cats wrap">
+        {cats.map(({ key, c, n, from }, i) => (
+          <Link key={key} href={`/prestations/${key}`} className={`cat ${i === 0 ? "cat-big" : i === 1 ? "cat-tall" : ""}`} data-up>
+            <figure><img src={c.image} alt="" loading={i < 3 ? "eager" : "lazy"} /></figure>
+            <div className="cat-body">
+              <span className="cat-num serif">{String(i + 1).padStart(2, "0")}</span>
+              <h2 className="serif">{c.label}</h2>
+              <p>{c.line}</p>
+              <span className="cat-meta">{n} prestation{n > 1 ? "s" : ""}{from ? ` · ${from}` : ""} <Arrow /></span>
+            </div>
+          </Link>
+        ))}
       </section>
 
       <section className="steps wrap">

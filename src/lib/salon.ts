@@ -37,53 +37,114 @@ export type Service = {
   sort: number;
 };
 
-export const CATEGORIES: Record<string, { label: string; image: string; line: string }> = {
-  coiffure: { label: "Coiffure & perruques", image: "/realisations/v16.jpg", line: "Pose de perruque, boucles, chignons de mariée." },
-  visage: { label: "Soins du visage", image: "/images/soin-visage.jpg", line: "Une peau nette, un teint qui respire." },
-  maquillage: { label: "Maquillage", image: "/images/pinceaux.jpg", line: "Du naturel au glam, pour chaque grand jour." },
-  ongles: { label: "Mains & pieds", image: "/images/manucure-french.jpg", line: "French, nail art, pédicure : le détail qui change tout." },
-  corps: { label: "Soins du corps", image: "/images/pedicure.jpg", line: "Gommage, massage : le temps de souffler." },
-  regard: { label: "Regard", image: "/images/maquillage-glam.jpg", line: "Cils et sourcils redessinés." },
-  epilation: { label: "Épilation", image: "/images/maquillage-mariage.jpg", line: "À la cire, en douceur." },
-  foulard: { label: "Nouage de foulard", image: "/realisations/p01.jpg", line: "Gele et foulards noués pour vos cérémonies." },
-  formation: { label: "Formations", image: "/images/nail-art.jpg", line: "Apprendre le métier, repartir certifiée." },
+export type Category = {
+  label: string;
+  /** image principale (carte + en-tête de la page) */
+  image: string;
+  /** seconde image, dans la page */
+  image2: string;
+  line: string;
+  intro: string;
+  tips: string[];
+  /** catégorie de réalisations à montrer sur la page (vidéos du salon) */
+  reels?: "coiffure" | "gele" | "maquillage";
 };
 
-const raw: [string, string, string, string, number, boolean][] = [
-  ["pose-perruque", "coiffure", "Pose de perruque", "Pose, coupe et mise en forme de votre perruque.", 60, true],
-  ["coiffure-mise-en-plis", "coiffure", "Coiffure & mise en plis", "Boucles, ondulations, lissage, baby hair.", 90, true],
-  ["chignon-mariee", "coiffure", "Chignon de mariée", "Chignon travaillé, fleurs et accessoires. Essai conseillé.", 120, true],
-  ["nettoyage-peau", "visage", "Nettoyage de peau", "Nettoyage en profondeur, gommage et masque adapté à votre peau.", 60, true],
-  ["soin-anti-taches", "visage", "Soin anti-taches", "Soin ciblé pour unifier le teint.", 75, true],
-  ["maquillage-naturel", "maquillage", "Maquillage naturel", "Teint frais, regard soigné, pour le quotidien ou un rendez-vous.", 45, true],
-  ["maquillage-soiree", "maquillage", "Maquillage soirée", "Un make-up qui tient toute la nuit et qui photographie bien.", 60, true],
-  ["maquillage-mariage", "maquillage", "Maquillage mariée", "Essai conseillé. Tenue longue durée pour la cérémonie et la fête.", 120, true],
-  ["manucure", "ongles", "Manucure", "Soin des mains et pose de vernis classique ou semi-permanent.", 45, true],
-  ["faux-ongles", "ongles", "Pose de faux ongles", "Pose complète avec la forme et la longueur de votre choix.", 90, true],
-  ["nail-art", "ongles", "Nail art", "Décors sur mesure : french, motifs, strass.", 60, true],
-  ["pedicure", "ongles", "Pédicure complète", "Soin des pieds, gommage, vernis.", 60, true],
-  ["gommage-corps", "corps", "Gommage corporel", "Peau douce et lumineuse de la tête aux pieds.", 60, true],
-  ["massage-relaxant", "corps", "Massage relaxant", "Une heure pour souffler.", 60, true],
-  ["extension-cils", "regard", "Extension de cils", "Pose cil à cil pour un regard intense.", 90, true],
-  ["sourcils", "regard", "Restructuration sourcils", "Épilation et teinture pour un regard net.", 30, true],
-  ["epilation-visage", "epilation", "Épilation visage", "À la cire, en douceur.", 20, true],
-  ["epilation-jambes", "epilation", "Épilation jambes", "À la cire, jambes complètes.", 45, true],
-  ["gele-mariage", "foulard", "Nouage gele mariage", "Gele et foulards pour mariages, cérémonies et fêtes.", 45, true],
-  ["foulard-ceremonie", "foulard", "Nouage foulard cérémonie", "Styles traditionnels ou modernes.", 30, true],
-  ["formation-maquillage", "formation", "Formation maquillage", "Formation pratique et certifiante.", 120, false],
-  ["formation-ongles", "formation", "Formation manucure & ongles", "Formation pratique et certifiante.", 120, false],
-  ["formation-nouage", "formation", "Formation nouage de foulard", "Formation pratique et certifiante.", 120, false],
+// Photos /photos/* : images libres (Unsplash) en attendant les photos du salon.
+export const CATEGORIES: Record<string, Category> = {
+  coiffure: {
+    label: "Coiffure & perruques", image: "/realisations/v16.jpg", image2: "/photos/tresses.jpg",
+    line: "Pose de perruque, boucles, chignons de mariée.",
+    intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la coiffure est la grande spécialité du salon.",
+    tips: ["Venez avec votre perruque ou vos mèches si vous les avez déjà.", "Pour un chignon de mariée, un essai quelques jours avant est conseillé.", "Cheveux propres et démêlés : on gagne du temps et la coiffure tient mieux."],
+    reels: "coiffure",
+  },
+  maquillage: {
+    label: "Maquillage", image: "/photos/maquillage.jpg", image2: "/photos/palette.jpg",
+    line: "Du naturel au glam, pour chaque grand jour.",
+    intro: "Un teint qui sublime les peaux noires et métisses, un regard travaillé, une tenue qui résiste à la chaleur et à la danse.",
+    tips: ["Arrivez le visage propre, sans crème grasse.", "Montrez une photo de la tenue : on accorde les couleurs.", "Pour la mariée, prévoyez l'essai une à deux semaines avant."],
+    reels: "maquillage",
+  },
+  foulard: {
+    label: "Nouage de gele", image: "/realisations/p01.jpg", image2: "/photos/foulard.jpg",
+    line: "Gele et foulards noués pour vos cérémonies.",
+    intro: "Le gele, c'est la signature d'une tenue de fête. Germyne le noue haut, net et solide, en accord avec votre tissu et votre coiffure.",
+    tips: ["Apportez votre gele bien repassé.", "Coiffez-vous avant : le gele se pose sur une base nette.", "Pour un mariage, réservez tôt le matin."],
+    reels: "gele",
+  },
+  visage: {
+    label: "Soins du visage", image: "/photos/visage.jpg", image2: "/photos/visage-2.jpg",
+    line: "Une peau nette, un teint qui respire.",
+    intro: "Nettoyage en profondeur, gommage doux et masque adapté : une heure pour retrouver une peau nette et un teint uniforme.",
+    tips: ["Évitez le gommage maison 48 h avant le soin.", "Signalez toute allergie ou traitement en cours.", "Un soin par mois suffit pour garder le résultat."],
+  },
+  ongles: {
+    label: "Mains & pieds", image: "/photos/ongles.jpg", image2: "/photos/ongles-2.jpg",
+    line: "French, nail art, pédicure : le détail qui change tout.",
+    intro: "Manucure, pose de faux ongles, nail art sur mesure et pédicure complète : des mains et des pieds soignés jusqu'au bout des ongles.",
+    tips: ["Apportez une photo du modèle d'ongles que vous voulez.", "Le semi-permanent tient deux à trois semaines.", "Pour la pédicure, venez en sandales."],
+  },
+  regard: {
+    label: "Cils & sourcils", image: "/photos/regard.jpg", image2: "/photos/regard-2.jpg",
+    line: "Cils et sourcils redessinés.",
+    intro: "Extensions de cils posées cil à cil et sourcils restructurés : le regard est net, même sans maquillage.",
+    tips: ["Venez sans mascara pour une pose de cils.", "Évitez l'eau sur les cils pendant 24 h.", "Un remplissage toutes les trois semaines."],
+  },
+  corps: {
+    label: "Soins du corps", image: "/photos/corps.jpg", image2: "/photos/corps-2.jpg",
+    line: "Gommage, massage : le temps de souffler.",
+    intro: "Gommage corporel et massage relaxant pour une peau douce et un vrai moment de pause.",
+    tips: ["Prévoyez une tenue confortable.", "Buvez de l'eau après le massage.", "Le gommage prépare bien la peau avant un événement."],
+  },
+  epilation: {
+    label: "Épilation", image: "/photos/epilation.jpg", image2: "/photos/visage-2.jpg",
+    line: "À la cire, en douceur.",
+    intro: "Épilation à la cire du visage et des jambes, rapide et soignée.",
+    tips: ["Laissez pousser les poils environ 5 mm.", "Évitez le soleil et le gommage le jour même.", "Hydratez la peau le lendemain."],
+  },
+  formation: {
+    label: "Formations", image: "/photos/cours-maquillage.jpg", image2: "/photos/pinceaux.jpg",
+    line: "Apprendre le métier, repartir certifiée.", intro: "", tips: [],
+  },
+};
+
+const raw: [string, string, string, string, number, boolean, number?, boolean?][] = [
+  ["pose-perruque", "coiffure", "Pose de perruque", "Pose, coupe et mise en forme de votre perruque.", 60, true, 7000, true],
+  ["coiffure-mise-en-plis", "coiffure", "Coiffure & mise en plis", "Boucles, ondulations, lissage, baby hair.", 90, true, 10000, true],
+  ["chignon-mariee", "coiffure", "Chignon de mariée", "Chignon travaillé, fleurs et accessoires. Essai conseillé.", 120, true, 25000, true],
+  ["nettoyage-peau", "visage", "Nettoyage de peau", "Nettoyage en profondeur, gommage et masque adapté à votre peau.", 60, true, 10000, false],
+  ["soin-anti-taches", "visage", "Soin anti-taches", "Soin ciblé pour unifier le teint.", 75, true, 15000, false],
+  ["maquillage-naturel", "maquillage", "Maquillage naturel", "Teint frais, regard soigné, pour le quotidien ou un rendez-vous.", 45, true, 8000, false],
+  ["maquillage-soiree", "maquillage", "Maquillage soirée", "Un make-up qui tient toute la nuit et qui photographie bien.", 60, true, 15000, false],
+  ["maquillage-mariage", "maquillage", "Maquillage mariée", "Essai conseillé. Tenue longue durée pour la cérémonie et la fête.", 120, true, 35000, true],
+  ["manucure", "ongles", "Manucure", "Soin des mains et pose de vernis classique ou semi-permanent.", 45, true, 5000, false],
+  ["faux-ongles", "ongles", "Pose de faux ongles", "Pose complète avec la forme et la longueur de votre choix.", 90, true, 10000, true],
+  ["nail-art", "ongles", "Nail art", "Décors sur mesure : french, motifs, strass.", 60, true, 7000, true],
+  ["pedicure", "ongles", "Pédicure complète", "Soin des pieds, gommage, vernis.", 60, true, 6000, false],
+  ["gommage-corps", "corps", "Gommage corporel", "Peau douce et lumineuse de la tête aux pieds.", 60, true, 12000, false],
+  ["massage-relaxant", "corps", "Massage relaxant", "Une heure pour souffler.", 60, true, 15000, false],
+  ["extension-cils", "regard", "Extension de cils", "Pose cil à cil pour un regard intense.", 90, true, 15000, false],
+  ["sourcils", "regard", "Restructuration sourcils", "Épilation et teinture pour un regard net.", 30, true, 3000, false],
+  ["epilation-visage", "epilation", "Épilation visage", "À la cire, en douceur.", 20, true, 3000, false],
+  ["epilation-jambes", "epilation", "Épilation jambes", "À la cire, jambes complètes.", 45, true, 8000, false],
+  ["gele-mariage", "foulard", "Nouage de gele (mariage)", "Gele et foulards pour mariages, cérémonies et fêtes.", 45, true, 5000, true],
+  ["foulard-ceremonie", "foulard", "Nouage foulard cérémonie", "Styles traditionnels ou modernes.", 30, true, 3000, false],
+  ["formation-maquillage", "formation", "Formation maquillage", "Formation pratique et certifiante.", 120, false, 150000, false],
+  ["formation-ongles", "formation", "Formation manucure & ongles", "Formation pratique et certifiante.", 120, false, 100000, false],
+  ["formation-nouage", "formation", "Formation nouage de foulard", "Formation pratique et certifiante.", 120, false, 50000, false],
 ];
 
-export const FALLBACK_SERVICES: Service[] = raw.map(([slug, category, name, description, duration_min, bookable], i) => ({
+// Prix provisoires (à remplacer par les vrais tarifs du salon)
+export const FALLBACK_SERVICES: Service[] = raw.map(([slug, category, name, description, duration_min, bookable, price, from], i) => ({
   id: slug,
   slug,
   category,
   name,
   description,
   duration_min,
-  price_fcfa: null,
-  price_from: false,
+  price_fcfa: price ?? null,
+  price_from: from ?? false,
   bookable,
   sort: i,
 }));

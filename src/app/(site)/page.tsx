@@ -29,7 +29,7 @@ export default async function Home() {
             <span className="r">Beauty</span>
           </h1>
           <div className="hero-frame">
-            <img src="/images/maquillage-mariage.jpg" alt="Mariée maquillée et coiffée d'un gele rouge par Fairy Beauty" />
+            <img src="/photos/hero-gele.jpg" alt="Femme portant un foulard noué aux couleurs vives" />
           </div>
           <div className="hero-veil" />
           <p className="hero-claim serif">
@@ -114,7 +114,7 @@ export default async function Home() {
         <ol className="index-list">
           {cats.map((c, i) => (
             <li key={c.key} data-up>
-              <Link href={`/prestations#${c.key}`}>
+              <Link href={`/prestations/${c.key}`}>
                 <span className="i-num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="i-name serif">{c.meta.label}</span>
                 <span className="i-line">{c.meta.line}</span>
@@ -141,7 +141,7 @@ export default async function Home() {
           <Link className="btn" href="/formations">Voir les formations <Arrow /></Link>
         </div>
         <ol className="serif">
-          {FORMATIONS.map((f) => <li key={f.slug}>{f.title}</li>)}
+          {FORMATIONS.map((f) => <li key={f.slug}><Link href={`/formations/${f.slug}`}>{f.title}</Link></li>)}
         </ol>
       </section>
 

@@ -1,0 +1,24 @@
+-- Prix PROVISOIRES (à remplacer par les vrais tarifs du salon)
+update services set price_fcfa=7000, price_from=true where slug='pose-perruque';
+update services set price_fcfa=10000, price_from=true where slug='coiffure-mise-en-plis';
+update services set price_fcfa=25000, price_from=true where slug='chignon-mariee';
+update services set price_fcfa=10000, price_from=false where slug='nettoyage-peau';
+update services set price_fcfa=15000, price_from=false where slug='soin-anti-taches';
+update services set price_fcfa=8000, price_from=false where slug='maquillage-naturel';
+update services set price_fcfa=15000, price_from=false where slug='maquillage-soiree';
+update services set price_fcfa=35000, price_from=true where slug='maquillage-mariage';
+update services set price_fcfa=5000, price_from=false where slug='manucure';
+update services set price_fcfa=10000, price_from=true where slug='faux-ongles';
+update services set price_fcfa=7000, price_from=true where slug='nail-art';
+update services set price_fcfa=6000, price_from=false where slug='pedicure';
+update services set price_fcfa=12000, price_from=false where slug='gommage-corps';
+update services set price_fcfa=15000, price_from=false where slug='massage-relaxant';
+update services set price_fcfa=15000, price_from=false where slug='extension-cils';
+update services set price_fcfa=3000, price_from=false where slug='sourcils';
+update services set price_fcfa=3000, price_from=false where slug='epilation-visage';
+update services set price_fcfa=8000, price_from=false where slug='epilation-jambes';
+update services set price_fcfa=5000, price_from=true where slug='gele-mariage';
+update services set price_fcfa=3000, price_from=false where slug='foulard-ceremonie';
+update services set price_fcfa=150000, price_from=false where slug='formation-maquillage';
+update services set price_fcfa=100000, price_from=false where slug='formation-ongles';
+update services set price_fcfa=50000, price_from=false where slug='formation-nouage';update services set name='Nouage de gele (mariage)' where slug='gele-mariage';

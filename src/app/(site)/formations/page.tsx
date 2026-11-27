@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
 import Reels from "@/components/Reels";
 import { FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
-import { waLink } from "@/lib/salon";
 
 export const metadata: Metadata = {
   title: "Formations · Fairy Beauty",
@@ -22,49 +22,31 @@ export default function Formations() {
         lede="Des formations pratiques, en petit groupe, sur de vraies clientes. Pour te lancer à ton compte ou rejoindre un salon."
       />
 
-      <section className="forms wrap">
-        {FORMATIONS.map((f, i) => {
-          const facts = [
-            ["Durée", f.duration],
-            ["Horaires", f.schedule],
-            ["Tarif", f.price],
-            ["À la fin", f.certificate],
-            ["Prérequis", f.prerequisites],
-          ].filter(([, v]) => v) as [string, string][];
-          return (
-            <article className="form-row" key={f.slug} id={f.slug}>
-              <figure className="form-img" data-parallax>
-                <img src={f.image} alt={f.title} loading="lazy" />
-              </figure>
-              <div className="form-body">
-                <span className="form-num serif">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="serif" data-up>{f.title}</h2>
-                <p data-up>{f.line}</p>
-                {facts.length > 0 && (
-                  <dl className="form-facts" data-up>
-                    {facts.map(([k, v]) => (
-                      <div key={k}><dt className="label">{k}</dt><dd>{v}</dd></div>
-                    ))}
-                  </dl>
-                )}
-                {f.program && f.program.length > 0 && (
-                  <ul className="form-prog" data-up>
-                    {f.program.map((m) => <li key={m}>{m}</li>)}
-                  </ul>
-                )}
-                <a
-                  className="btn"
-                  data-up
-                  href={waLink(`Bonjour Fairy Beauty, je suis intéressée par la formation « ${f.title} ». Pouvez-vous m'envoyer le programme, les dates et le tarif ?`)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {facts.length ? "S'inscrire sur WhatsApp" : "Recevoir le programme"} <Arrow />
-                </a>
-              </div>
-            </article>
-          );
-        })}
+      <section className="fcards wrap">
+        {FORMATIONS.map((f, i) => (
+          <Link key={f.slug} href={`/formations/${f.slug}`} className="fcard" data-up>
+            <figure><img src={f.image} alt="" /></figure>
+            <span className="fcard-num serif">{String(i + 1).padStart(2, "0")}</span>
+            <div className="fcard-body">
+              <h2 className="serif">{f.title}</h2>
+              <p>{f.line}</p>
+              <dl>
+                <div><dt className="label">Durée</dt><dd>{f.duration}</dd></div>
+                <div><dt className="label">Tarif</dt><dd>{f.price}</dd></div>
+              </dl>
+              <span className="fcard-go">Voir le programme <Arrow /></span>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      <section className="why wrap">
+        <p className="kicker label">Pourquoi ici</p>
+        <ol>
+          <li data-up><b className="serif">Petits groupes</b><span>Peu d&apos;élèves à la fois : Germyne corrige chaque geste.</span></li>
+          <li data-up><b className="serif">Vraies clientes</b><span>Tu pratiques au salon, pas seulement sur des têtes d&apos;étude.</span></li>
+          <li data-up><b className="serif">Attestation</b><span>Une attestation à la fin pour montrer ton niveau.</span></li>
+        </ol>
       </section>
 
       <section className="gallery">
