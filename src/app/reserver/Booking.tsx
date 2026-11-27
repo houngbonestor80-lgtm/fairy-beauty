@@ -80,7 +80,6 @@ export default function Booking({ services, categories, closedDays, initialSlug 
         setError(res.error);
         if (res.error.includes("pris")) {
           setTime(undefined);
-          setDay((d) => d); // relance la liste
           setSlots(null);
           fetch(`/api/slots?day=${day}&service=${service!.id}`).then((r) => r.json()).then((j) => setSlots(j.slots ?? []));
         }
@@ -122,6 +121,7 @@ export default function Booking({ services, categories, closedDays, initialSlug 
         <h1 className="serif rz-title">
           Votre <em>rendez-vous</em>
         </h1>
+        {error && <p className="err rz-err" role="alert">{error}</p>}
 
         {/* 1. Prestation */}
         <div className={`rz-step ${step === 1 ? "on" : ""}`} data-step="1">
@@ -199,7 +199,7 @@ export default function Booking({ services, categories, closedDays, initialSlug 
               {slots && slots.length > 0 && (
                 <div className="slots">
                   {slots.map((s) => (
-                    <button key={s} data-in onClick={() => setTime(s)}>
+                    <button key={s} data-in onClick={() => { setTime(s); setError(undefined); }}>
                       {s.replace(":", "h")}
                     </button>
                   ))}
@@ -229,7 +229,6 @@ export default function Booking({ services, categories, closedDays, initialSlug 
                 <textarea name="note" rows={3} maxLength={500} placeholder="Ex. : mariage samedi, je voudrais un essai." />
               </label>
               <input name="website" className="sr" tabIndex={-1} autoComplete="off" aria-hidden />
-              {error && <p className="err full" role="alert">{error}</p>}
               <button className="btn wine full" disabled={pending} data-in>
                 {pending ? "Envoi…" : "Envoyer ma demande"} <span className="arr">→</span>
               </button>

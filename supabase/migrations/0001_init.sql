@@ -1,7 +1,7 @@
 -- Fairy Beauty — schéma initial
 -- Fuseau du salon : Africa/Porto-Novo (UTC+1)
 
-create extension if not exists btree_gist;
+-- (pas d'extension nécessaire : l'exclusion porte uniquement sur un tstzrange)
 
 -- ---------- Admins ----------
 create table public.admins (
@@ -85,6 +85,7 @@ create table public.bookings (
   ) where (status in ('pending','confirmed'))
 );
 create index bookings_starts_at_idx on public.bookings (starts_at);
+create index bookings_service_id_idx on public.bookings (service_id);
 alter table public.bookings enable row level security;
 -- aucune lecture/écriture publique directe : passage obligé par les fonctions ci-dessous
 create policy "admin gère réservations" on public.bookings for all using (public.is_admin()) with check (public.is_admin());
@@ -136,7 +137,7 @@ begin
 
   -- anti-spam : 3 demandes en attente max par numéro
   if (select count(*) from public.bookings b
-       where b.client_phone = p_phone and b.status = 'pending' and b.starts_at > now()) >= 3 then
+       where b.client_phone = regexp_replace(p_phone, '\s', '', 'g') and b.status = 'pending' and b.starts_at > now()) >= 3 then
     raise exception 'TROP_DE_DEMANDES';
   end if;
 
