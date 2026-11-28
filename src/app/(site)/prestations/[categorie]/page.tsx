@@ -69,7 +69,7 @@ export default async function Categorie({ params }: { params: Promise<{ categori
                 <h3 className="serif">{s.name}</h3>
                 {s.description && <p>{s.description}</p>}
               </div>
-              <span className="t-dur">{formatDuration(s.duration_min)}</span>
+              <span className="t-dur">{s.bookable ? formatDuration(s.duration_min) : "Sur commande"}</span>
               <span className="t-price serif">{formatPrice(s)}</span>
               {s.bookable ? (
                 <Link className="btn" href={`/reserver?service=${s.slug}`}>Réserver <Arrow /></Link>

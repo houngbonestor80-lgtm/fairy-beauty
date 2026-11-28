@@ -9,7 +9,7 @@ import { CATEGORIES, formatPrice } from "@/lib/salon";
 
 export const metadata: Metadata = {
   title: "Prestations · Fairy Beauty",
-  description: "Maquillage, gele, pose de perruque, soins du visage et du corps, ongles, cils : toutes les prestations du salon Fairy Beauty à Hevié.",
+  description: "Maquillage, gele, perruques, soins du visage et du corps, ongles, cils : toutes les prestations du salon Fairy Beauty à Hevié.",
 };
 export const revalidate = 300;
 

@@ -38,7 +38,7 @@ export default async function Home() {
           </h2>
           <p data-up>
             Chez Fairy Beauty, c&apos;est Germyne qui vous reçoit, du premier coup de pinceau à la dernière épingle du
-            gele. Maquillage, nouage, pose de perruque : elle fait tout elle-même, et elle le fait avec passion.
+            gele. Maquillage, nouage, perruques : elle fait tout elle-même, et elle le fait avec passion.
           </p>
           <div className="founder-cta" data-up>
             <Link href="/a-propos" className="btn">Découvrir son histoire <Arrow /></Link>

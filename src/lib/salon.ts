@@ -53,9 +53,9 @@ export type Category = {
 // Photos /photos/* : images libres (Unsplash) en attendant les photos du salon.
 export const CATEGORIES: Record<string, Category> = {
   perruque: {
-    label: "Pose de perruque", image: "/realisations/v16.jpg", image2: "/realisations/v19.jpg",
-    line: "Pose de perruque, boucles, chignons de mariée.",
-    intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la pose de perruque est la grande spécialité du salon.",
+    label: "Perruques", image: "/realisations/v16.jpg", image2: "/realisations/v19.jpg",
+    line: "Confection, pose, mise en plis, chignons de mariée.",
+    intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la perruque est la grande spécialité du salon, de la confection à la pose.",
     tips: ["Venez avec votre perruque ou vos mèches si vous les avez déjà.", "Pour un chignon de mariée, un essai quelques jours avant est conseillé.", "Cheveux propres et démêlés : on gagne du temps et la perruque tient mieux."],
     reels: "perruque",
   },
@@ -111,6 +111,8 @@ export const CATEGORIES: Record<string, Category> = {
 
 const raw: [string, string, string, string, number, boolean, number?, boolean?][] = [
   ["pose-perruque", "perruque", "Pose de perruque", "Pose, coupe et mise en forme de votre perruque.", 60, true, 7000, true],
+  ["confection-perruque", "perruque", "Confection de perruque", "Perruque fabriquée sur mesure, selon le modèle et la longueur choisis. Sur commande.", 180, false, 35000, true],
+  ["coiffure-mise-en-plis", "perruque", "Mise en plis", "Boucles, ondulations, lissage, baby hair.", 90, true, 10000, true],
   ["chignon-mariee", "perruque", "Chignon de mariée", "Chignon travaillé, fleurs et accessoires. Essai conseillé.", 120, true, 25000, true],
   ["nettoyage-peau", "visage", "Nettoyage de peau", "Nettoyage en profondeur, gommage et masque adapté à votre peau.", 60, true, 10000, false],
   ["soin-anti-taches", "visage", "Soin anti-taches", "Soin ciblé pour unifier le teint.", 75, true, 15000, false],
