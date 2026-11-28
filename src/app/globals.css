@@ -799,3 +799,11 @@ html.menu-open { overflow: hidden; }
 .entry-list li span { font-size: clamp(20px, 2vw, 28px); }
 .entry-list li b { font-weight: 500; color: var(--gold-d); text-align: right; }
 @media (max-width: 860px) { .entry { grid-template-columns: 1fr; } }
+
+/* Accueil : aperçu des trois formules */
+.formation li { align-items: center; }
+.formation .hf { display: grid; gap: 6px; flex: 1; }
+.formation .hf-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.formation .hf-top b { font-weight: 400; }
+.formation .hf-price { font-family: var(--f-sans); font-size: 15px; color: var(--gold-2); white-space: nowrap; }
+.formation .hf small { font-family: var(--f-sans); font-size: 13px; color: #e6c9c9; letter-spacing: .02em; }

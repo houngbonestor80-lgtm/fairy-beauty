@@ -6,7 +6,7 @@ import Manifesto from "@/components/Manifesto";
 import Metamorphose from "@/components/Metamorphose";
 import Reels from "@/components/Reels";
 import { getServices } from "@/lib/data";
-import { FORMATIONS } from "@/lib/formations";
+import { ATTESTATION_FEE, FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
 import { CATEGORIES } from "@/lib/salon";
 
@@ -97,11 +97,21 @@ export default async function Home() {
           <h2 className="big serif" data-reveal>
             <Lines lines={["Apprends le métier,", <em key="e">repars experte.</em>]} />
           </h2>
-          <p data-up>Des formations pratiques au salon, avec Germyne, pour te lancer à ton compte ou rejoindre un salon.</p>
+          <p data-up>Trois formules au salon, avec Germyne : 3 mois pour les bases, 6 mois pour ajouter l&apos;onglerie, 1 an pour tout maîtriser. Une attestation de formation à la fin ({ATTESTATION_FEE} de frais d&apos;attestation).</p>
           <Link className="btn" href="/formations">Voir les formations <Arrow /></Link>
         </div>
         <ol className="serif">
-          {FORMATIONS.map((f) => <li key={f.slug}><Link href={`/formations/${f.slug}`}>{f.title}</Link></li>)}
+          {FORMATIONS.map((f) => (
+            <li key={f.slug}>
+              <Link href={`/formations/${f.slug}`} className="hf">
+                <span className="hf-top">
+                  <b>{f.title}</b>
+                  <span className="hf-price">{f.price}</span>
+                </span>
+                <small>{f.program.length} modules{f.featured ? " · la plus complète" : ""}</small>
+              </Link>
+            </li>
+          ))}
         </ol>
       </section>
 
