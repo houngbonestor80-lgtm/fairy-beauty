@@ -8,7 +8,7 @@ import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact · Fairy Beauty",
-  description: "Fairy Beauty, quartier Allansankomey à Hevié. Ouvert tous les jours de 8h à 20h. +229 53 04 29 05.",
+  description: "Fairy Beauty, quartier Allansankomey à Hevié. Ouvert tous les jours de 8h à 20h. +229 01 53 04 29 05.",
 };
 
 export default function Contact() {

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Lines from "@/components/Lines";
 import Reels from "@/components/Reels";
-import { FORMATIONS, findFormation } from "@/lib/formations";
+import EntryList from "@/components/EntryList";
+import { ATTESTATION_FEE, CERTIFICATE, FORMATIONS, findFormation } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
 import Inscription from "./Inscription";
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const f = findFormation(slug);
   if (!f) return {};
-  return { title: `Formation ${f.short} · Fairy Beauty`, description: f.line, openGraph: { images: [f.image] } };
+  return { title: `${f.title} · Fairy Beauty`, description: f.line, openGraph: { images: [f.image] } };
 }
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
@@ -27,11 +28,11 @@ export default async function FormationPage({ params }: { params: Promise<{ slug
   const others = FORMATIONS.filter((x) => x.slug !== f.slug);
   const facts: [string, string][] = [
     ["Durée", f.duration],
-    ["Horaires", f.schedule],
     ["Tarif", f.price],
-    ["Niveau", f.level],
-    ["Prérequis", f.prerequisites],
-    ["À la fin", f.certificate],
+    ["Attestation", `+ ${ATTESTATION_FEE}`],
+    ["Modules", String(f.program.length)],
+    ["Lieu", "Au salon, à Hevié"],
+    ["À la fin", CERTIFICATE],
   ];
 
   return (
@@ -42,7 +43,7 @@ export default async function FormationPage({ params }: { params: Promise<{ slug
             <Link href="/formations">Formations</Link> / {f.short}
           </p>
           <h1 className="ph-title serif" data-reveal>
-            <Lines lines={["Formation", <em key="e">{f.short.toLowerCase()}</em>]} />
+            <Lines lines={["Formation", <em key="e">{f.short}</em>]} />
           </h1>
           <p className="ph-lede" data-up>{f.line}</p>
           <div className="ch-cta" data-up>
@@ -83,7 +84,10 @@ export default async function FormationPage({ params }: { params: Promise<{ slug
             <li key={m.title} data-up>
               <span className="serif">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="serif">{m.title}</h3>
+                <h3 className="serif">
+                  {m.title}
+                  {f.added.includes(m.title) && <small className="tag-new label">En plus</small>}
+                </h3>
                 <p>{m.text}</p>
               </div>
             </li>
@@ -111,6 +115,8 @@ export default async function FormationPage({ params }: { params: Promise<{ slug
         </div>
         <Reels items={pick(...f.reels)} variant="strip" />
       </section>
+
+      <EntryList />
 
       <section id="inscription" className="insc wrap">
         <div>

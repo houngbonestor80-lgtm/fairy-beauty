@@ -6,8 +6,8 @@ export const SALON = {
   ownerShort: "Germyne",
   city: "Hevié",
   district: "Allansankomey",
-  phones: ["+229 53 04 29 05", "+229 91 01 43 99"],
-  whatsapp: "22953042905",
+  phones: ["+229 01 53 04 29 05", "+229 01 94 21 95 35"],
+  whatsapp: "2290153042905",
   hours: "Tous les jours, 8h – 20h",
   tz: "Africa/Porto-Novo",
 };
@@ -131,9 +131,9 @@ const raw: [string, string, string, string, number, boolean, number?, boolean?][
   ["epilation-jambes", "epilation", "Épilation jambes", "À la cire, jambes complètes.", 45, true, 8000, false],
   ["gele-mariage", "foulard", "Nouage de gele (mariage)", "Gele et foulards pour mariages, cérémonies et fêtes.", 45, true, 5000, true],
   ["foulard-ceremonie", "foulard", "Nouage foulard cérémonie", "Styles traditionnels ou modernes.", 30, true, 3000, false],
-  ["formation-maquillage", "formation", "Formation maquillage", "Formation pratique et certifiante.", 120, false, 150000, false],
-  ["formation-ongles", "formation", "Formation manucure & ongles", "Formation pratique et certifiante.", 120, false, 100000, false],
-  ["formation-nouage", "formation", "Formation nouage de foulard", "Formation pratique et certifiante.", 120, false, 50000, false],
+  ["formation-3-mois", "formation", "Formation 3 mois", "Maquillage, foulard, faux cils, perruquerie, soins du visage, pédicure et manucure. + 50 000 F d'attestation.", 120, false, 100000, false],
+  ["formation-6-mois", "formation", "Formation 6 mois", "Tout le programme de 3 mois, plus l'onglerie. + 50 000 F d'attestation.", 120, false, 150000, false],
+  ["formation-1-an", "formation", "Formation 1 an", "Tout le programme de 6 mois, plus sourcils, pose de perruques et chignons événementiels. + 50 000 F d'attestation.", 120, false, 200000, false],
 ];
 
 // Prix provisoires (à remplacer par les vrais tarifs du salon)

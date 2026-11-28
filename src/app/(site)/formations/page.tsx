@@ -3,12 +3,13 @@ import Link from "next/link";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
 import Reels from "@/components/Reels";
-import { FORMATIONS } from "@/lib/formations";
+import EntryList from "@/components/EntryList";
+import { ATTESTATION_FEE, FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
 
 export const metadata: Metadata = {
   title: "Formations · Fairy Beauty",
-  description: "Formations pratiques en maquillage, ongles et nouage de gele au salon Fairy Beauty à Hevié.",
+  description: "Formations de 3 mois, 6 mois et 1 an au salon Fairy Beauty à Hevié : maquillage, foulard, faux cils, perruquerie, soins, onglerie, chignons.",
 };
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
@@ -19,21 +20,25 @@ export default function Formations() {
       <PageHead
         kicker="Formations"
         lines={["Apprends le métier", <em key="e">au salon,</em>, "avec Germyne."]}
-        lede="Des formations pratiques, en petit groupe, sur de vraies clientes. Pour te lancer à ton compte ou rejoindre un salon."
+        lede="Trois formules qui s'emboîtent : 3 mois pour les bases, 6 mois pour ajouter l'onglerie, 1 an pour tout maîtriser. Une attestation à la fin."
       />
 
       <section className="fcards wrap">
         {FORMATIONS.map((f, i) => (
-          <Link key={f.slug} href={`/formations/${f.slug}`} className="fcard" data-up>
+          <Link key={f.slug} href={`/formations/${f.slug}`} className={`fcard${f.featured ? " is-featured" : ""}`} data-up>
             <figure><img src={f.image} alt="" /></figure>
             <span className="fcard-num serif">{String(i + 1).padStart(2, "0")}</span>
+            {f.featured && <span className="fcard-badge label">La plus complète</span>}
             <div className="fcard-body">
               <h2 className="serif">{f.title}</h2>
-              <p>{f.line}</p>
-              <dl>
-                <div><dt className="label">Durée</dt><dd>{f.duration}</dd></div>
-                <div><dt className="label">Tarif</dt><dd>{f.price}</dd></div>
-              </dl>
+              <p className="fcard-price serif">{f.price}</p>
+              <small className="fcard-fee">+ {ATTESTATION_FEE} d&apos;attestation</small>
+              <ul className="fcard-mods">
+                {i > 0 && <li className="prev">Tout le programme {FORMATIONS[i - 1].short}</li>}
+                {(i === 0 ? f.program.map((m) => m.title) : f.added).map((m) => (
+                  <li key={m} className={i > 0 ? "new" : ""}>{i > 0 ? "+ " : ""}{m}</li>
+                ))}
+              </ul>
               <span className="fcard-go">Voir le programme <Arrow /></span>
             </div>
           </Link>
@@ -48,6 +53,8 @@ export default function Formations() {
           <li data-up><b className="serif">Attestation</b><span>Une attestation à la fin pour montrer ton niveau.</span></li>
         </ol>
       </section>
+
+      <EntryList />
 
       <section className="gallery">
         <div className="gallery-head wrap">

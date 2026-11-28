@@ -778,3 +778,24 @@ html.menu-open { overflow: hidden; }
 .proof-view img { max-width: min(1200px, 100%); max-height: 84svh; border-radius: 4px; box-shadow: 0 40px 80px -30px #000; }
 .proof-view p { color: #e9dcd6; font-size: 14px; text-align: center; }
 @media (max-width: 760px) { .proofs { grid-template-columns: 1fr; } }
+
+/* ---------- Formations : formules ---------- */
+.fcard.is-featured { border-color: var(--gold-d); box-shadow: 0 40px 70px -50px rgba(122,26,53,.5); }
+.fcard-badge { position: absolute; top: 14px; right: 14px; background: var(--ink); color: var(--pearl); padding: 6px 10px; border-radius: 999px; font-size: 10px; }
+.fcard .fcard-price { font-size: 34px; line-height: 1; color: var(--ink); }
+.fcard-fee { color: var(--gold-d); font-size: 13px; margin-top: -4px; }
+.fcard-mods { list-style: none; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; color: var(--soft); }
+.fcard-mods li::before { content: "·"; color: var(--gold-d); margin-right: 8px; }
+.fcard-mods li.prev { color: var(--ink); font-weight: 600; }
+.fcard-mods li.new { color: var(--ink); }
+.fcard-mods li.new::before, .fcard-mods li.prev::before { content: none; margin: 0; }
+.tag-new { display: inline-block; vertical-align: middle; margin-left: 10px; font-size: 10px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--gold-d); color: var(--gold-d); font-family: inherit; }
+
+.entry { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 6vw, 100px); padding-block: clamp(60px, 9vw, 120px); border-top: 1px solid var(--line); }
+.entry-note { color: var(--soft); margin-top: 18px; max-width: 46ch; }
+.entry-note b { color: var(--ink); }
+.entry-list { list-style: none; }
+.entry-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.entry-list li span { font-size: clamp(20px, 2vw, 28px); }
+.entry-list li b { font-weight: 500; color: var(--gold-d); text-align: right; }
+@media (max-width: 860px) { .entry { grid-template-columns: 1fr; } }

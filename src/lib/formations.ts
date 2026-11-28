@@ -1,4 +1,22 @@
-// Formations du salon — CONTENU PROVISOIRE (durées, prix, programmes) à remplacer par les vraies infos du salon.
+// Formations du salon : les trois formules officielles (fiche de renseignements du salon).
+
+export type Module = { title: string; text: string };
+
+const M = {
+  maquillage: { title: "Maquillage", text: "Préparer la peau, construire le teint, travailler le regard : du naturel au glam." },
+  foulard: { title: "Nouage de foulard", text: "Les styles de gele les plus demandés, noués haut, nets et solides." },
+  cilsDirect: { title: "Pose de faux cils directe", text: "La pose rapide en bande ou en bouquets, prête en quelques minutes." },
+  cilsDetail: { title: "Faux cils détaillés", text: "La pose cil à cil, pour un regard naturel qui dure." },
+  perruquerie: { title: "Perruquerie", text: "Fabriquer une perruque : préparer, monter, coudre et mettre en forme." },
+  visage: { title: "Soins du visage", text: "Nettoyage de peau, gommage et masques adaptés à chaque peau." },
+  pediManu: { title: "Pédicure et manucure", text: "Soins complets des mains et des pieds, pose de vernis." },
+  pedicure: { title: "Pédicure", text: "Soin complet des pieds, callosités, vernis." },
+  manucure: { title: "Manucure", text: "Limage, cuticules, soin des mains, pose de vernis." },
+  onglerie: { title: "Onglerie", text: "Faux ongles, gel, capsules et nail art." },
+  sourcils: { title: "Teinture des sourcils", text: "Redessiner et colorer les sourcils selon le visage." },
+  posePerruque: { title: "Pose de perruques", text: "Poser une perruque au naturel : contour net, forme ajustée au visage." },
+  chignons: { title: "Chignons événementiels", text: "Chignons de mariée et de cérémonie, avec fleurs et accessoires." },
+} satisfies Record<string, Module>;
 
 export type Formation = {
   slug: string;
@@ -9,99 +27,83 @@ export type Formation = {
   image: string;
   image2: string;
   duration: string;
-  schedule: string;
   price: string;
-  certificate: string;
-  prerequisites: string;
-  level: string;
-  program: { title: string; text: string }[];
+  /** modules du programme ; `added` = modules en plus par rapport à la formule précédente */
+  program: Module[];
+  added: string[];
   outcomes: string[];
   reels: string[];
+  featured?: boolean;
 };
+
+/** Frais d'attestation, en plus du prix de la formation */
+export const ATTESTATION_FEE = "50 000 F CFA";
+export const CERTIFICATE = "Attestation de formation";
+
+/** À apporter à l'entrée en formation */
+export const ENTRY_ITEMS: string[] = [
+  "Riz : 5 kg",
+  "Bière Royale : 1",
+  "Sucrerie : 1",
+  "Eau : 1",
+  "Pour le mannequin : un pagne et des boucles d'oreilles",
+];
 
 export const FORMATIONS: Formation[] = [
   {
-    slug: "maquillage",
-    title: "Maquillage professionnel",
-    short: "Maquillage",
-    line: "Préparer la peau, construire un teint, travailler le regard : du naturel au glam de mariée.",
+    slug: "3-mois",
+    title: "Formation 3 mois",
+    short: "3 mois",
+    line: "L'essentiel de l'esthétique : maquillage, foulard, faux cils, perruquerie, soins du visage, mains et pieds.",
     pitch: [
-      "Cette formation t'apprend à maquiller toutes les carnations, et surtout les peaux noires et métisses, que les tutos oublient souvent.",
-      "Tu pratiques sur de vraies clientes au salon, avec Germyne à côté de toi, jusqu'à savoir faire un maquillage de mariée de A à Z.",
+      "Trois mois pour apprendre les gestes de base de tout le métier, et pouvoir déjà travailler pour des clientes.",
+      "Tu pratiques au salon, avec Germyne à côté de toi, sur chaque module.",
     ],
     image: "/photos/cours-maquillage.jpg",
     image2: "/photos/pinceaux.jpg",
-    duration: "4 semaines",
-    schedule: "Lundi au vendredi, 9h – 13h",
-    price: "150 000 F CFA",
-    certificate: "Attestation de formation Fairy Beauty",
-    prerequisites: "Aucun. Tu viens comme tu es.",
-    level: "Débutante à intermédiaire",
-    program: [
-      { title: "La peau avant tout", text: "Types de peau, hygiène, préparation et soins avant maquillage." },
-      { title: "Le teint parfait", text: "Choisir les teintes, fond de teint, correcteurs, contouring et lumière." },
-      { title: "Le regard", text: "Fards, eye-liner, faux cils, sourcils : les bases puis les effets." },
-      { title: "Du jour au glam", text: "Maquillage naturel, soirée, photo : adapter le rendu à l'occasion." },
-      { title: "La mariée", text: "Essai, tenue longue durée, retouches, organisation du jour J." },
-      { title: "Se lancer", text: "Composer son kit, fixer ses prix, montrer son travail sur les réseaux." },
-    ],
-    outcomes: ["Maquiller une cliente du teint au regard", "Réaliser un maquillage de mariée qui tient", "Composer ton propre kit professionnel"],
-    reels: ["v20", "v17", "v14", "v03"],
+    duration: "3 mois",
+    price: "100 000 F CFA",
+    program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pediManu],
+    added: [],
+    outcomes: ["Maquiller et nouer un gele", "Poser des faux cils, en direct et en détaillé", "Faire des soins du visage, une pédicure et une manucure"],
+    reels: ["v20", "v03", "v17", "v07"],
   },
   {
-    slug: "ongles",
-    title: "Manucure, pédicure & faux ongles",
-    short: "Ongles",
-    line: "Soins des mains et des pieds, pose de vernis, faux ongles et nail art.",
+    slug: "6-mois",
+    title: "Formation 6 mois",
+    short: "6 mois",
+    line: "Tout le programme de 3 mois, plus l'onglerie : faux ongles, gel et nail art.",
     pitch: [
-      "Des soins de base jusqu'aux poses complètes : tu apprends les gestes propres et sûrs qui font revenir les clientes.",
-      "Chaque séance se termine par de la pratique, d'abord sur capsules puis sur modèles.",
+      "Six mois pour aller plus loin : tu reprends tous les modules de la formule 3 mois, avec plus de temps de pratique.",
+      "Tu ajoutes l'onglerie, une des prestations les plus demandées en salon.",
     ],
     image: "/photos/ongles-atelier.jpg",
     image2: "/photos/ongles.jpg",
-    duration: "3 semaines",
-    schedule: "Lundi au vendredi, 14h – 17h",
-    price: "100 000 F CFA",
-    certificate: "Attestation de formation Fairy Beauty",
-    prerequisites: "Aucun.",
-    level: "Débutante",
-    program: [
-      { title: "Hygiène et matériel", text: "Désinfection, outils, organisation du poste de travail." },
-      { title: "Manucure", text: "Limage, cuticules, soin des mains, pose de vernis classique." },
-      { title: "Pédicure", text: "Soin complet des pieds, callosités, vernis." },
-      { title: "Semi-permanent", text: "Préparation, pose, lampe, dépose sans abîmer l'ongle." },
-      { title: "Faux ongles", text: "Capsules, gel, formes et longueurs, entretien." },
-      { title: "Nail art", text: "French, motifs, strass : créer des modèles qui se vendent." },
-    ],
-    outcomes: ["Faire une manucure et une pédicure complètes", "Poser et déposer du semi-permanent", "Réaliser une pose de faux ongles avec nail art"],
-    reels: ["v07", "v09", "v16", "v10"],
+    duration: "6 mois",
+    price: "150 000 F CFA",
+    program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pedicure, M.manucure, M.onglerie],
+    added: ["Onglerie"],
+    outcomes: ["Tout ce qu'on apprend en 3 mois", "Poser des faux ongles et faire du nail art", "Proposer une carte de soins complète"],
+    reels: ["v12", "v14", "v09", "v04"],
   },
   {
-    slug: "nouage",
-    title: "Nouage de gele et foulard",
-    short: "Gele",
-    line: "Les styles traditionnels et modernes, pour les mariages et les cérémonies.",
+    slug: "1-an",
+    title: "Formation 1 an",
+    short: "1 an",
+    line: "La formation la plus complète : tout le programme de 6 mois, plus sourcils, pose de perruques et chignons événementiels.",
     pitch: [
-      "Le gele fait toute la tenue. Tu apprends à le nouer haut, net et solide, quel que soit le tissu.",
-      "Une formation courte et très pratique, idéale pour démarrer vite une activité pendant la saison des mariages.",
+      "Un an pour maîtriser tout le métier, du maquillage aux chignons de mariée, comme Germyne au salon.",
+      "C'est la formule pour ouvrir ton propre salon, avec toutes les prestations à ta carte.",
     ],
-    image: "/realisations/p01.jpg",
-    image2: "/photos/foulard.jpg",
-    duration: "1 semaine",
-    schedule: "Samedi et dimanche, 10h – 14h",
-    price: "50 000 F CFA",
-    certificate: "Attestation de formation Fairy Beauty",
-    prerequisites: "Aucun. Apporte deux foulards.",
-    level: "Tous niveaux",
-    program: [
-      { title: "Les tissus", text: "Aso-oke, damas, wax, organza : comment chacun se travaille." },
-      { title: "Les bases", text: "Préparer la tête, plier, poser, fixer sans épingles visibles." },
-      { title: "Les grands styles", text: "Éventail, fleur, couronne, rosace : les modèles les plus demandés." },
-      { title: "Le gele de mariée", text: "Volume, tenue toute la journée, accord avec la coiffure." },
-      { title: "Rapidité", text: "Nouer vite et proprement les jours de grosse affluence." },
-    ],
-    outcomes: ["Nouer les styles les plus demandés", "Réaliser un gele de mariée qui tient", "Travailler vite pour les cérémonies"],
-    reels: ["v03", "v04", "v12", "v05"],
+    image: "/photos/regard.jpg",
+    image2: "/photos/perruque-2.jpg",
+    duration: "1 an",
+    price: "200 000 F CFA",
+    program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pedicure, M.manucure, M.onglerie, M.sourcils, M.posePerruque, M.chignons],
+    added: ["Teinture des sourcils", "Pose de perruques", "Chignons événementiels"],
+    outcomes: ["Tout ce qu'on apprend en 6 mois", "Poser une perruque et réaliser un chignon de mariée", "Ouvrir ton salon avec une carte complète"],
+    reels: ["v16", "v20", "v12", "v19"],
+    featured: true,
   },
 ];
 
