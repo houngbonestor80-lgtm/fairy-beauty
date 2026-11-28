@@ -17,6 +17,7 @@ export const PAGES = [
   ["/prestations", "Prestations"],
   ["/realisations", "Réalisations"],
   ["/formations", "Formations"],
+  ["/collaborer", "Collaborer"],
   ["/contact", "Contact"],
 ] as const;
 
