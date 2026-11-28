@@ -53,7 +53,7 @@ export type Category = {
 // Photos /photos/* : images libres (Unsplash) en attendant les photos du salon.
 export const CATEGORIES: Record<string, Category> = {
   perruque: {
-    label: "Perruques", image: "/realisations/v16.jpg", image2: "/realisations/v19.jpg",
+    label: "Perruques", image: "/photos/perruque.jpg", image2: "/photos/perruque-2.jpg",
     line: "Confection, pose, mise en plis, chignons de mariée.",
     intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la perruque est la grande spécialité du salon, de la confection à la pose.",
     tips: ["Venez avec votre perruque ou vos mèches si vous les avez déjà.", "Pour un chignon de mariée, un essai quelques jours avant est conseillé.", "Cheveux propres et démêlés : on gagne du temps et la perruque tient mieux."],
