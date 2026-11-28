@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { waLink } from "@/lib/salon";
 
-const SKILLS = ["Maquillage", "Nouage de gele", "Perruques", "Faux cils", "Ongles", "Soins du visage"];
+const SKILLS = ["Maquillage", "Coiffure", "Nouage de gele", "Perruques", "Faux cils", "Ongles", "Soins du visage"];
 
 /** Deux publics : professionnelles qui rejoignent l'équipe, organisateurs qui confient un événement. */
 export default function CollabForm() {

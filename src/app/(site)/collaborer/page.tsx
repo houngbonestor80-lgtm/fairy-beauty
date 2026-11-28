@@ -7,7 +7,7 @@ import CollabForm from "./CollabForm";
 
 export const metadata: Metadata = {
   title: "Collaborer · Fairy Beauty",
-  description: "Maquilleuses, spécialistes du gele, des perruques ou des ongles : rejoignez l'équipe Fairy Beauty sur les grands événements. Organisateurs et entreprises : confiez-nous la beauté de votre événement.",
+  description: "Maquilleuses, coiffeuses, spécialistes du gele, des perruques ou des ongles : rejoignez l'équipe Fairy Beauty sur les grands événements. Organisateurs et entreprises : confiez-nous la beauté de votre événement.",
 };
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
@@ -27,7 +27,7 @@ export default function Collaborer() {
           <span className="label">01 · Vous êtes professionnelle</span>
           <h2 className="serif">Rejoignez <em>l&apos;équipe.</em></h2>
           <p>
-            Maquilleuse, spécialiste du gele, des perruques, des cils ou des ongles : vous travaillez à nos côtés sur les mariages,
+            Maquilleuse, coiffeuse, spécialiste du gele, des perruques, des cils ou des ongles : vous travaillez à nos côtés sur les mariages,
             les cérémonies et les événements d&apos;entreprise, en suivant la méthode et le niveau de Germyne.
           </p>
           <ul>
@@ -47,7 +47,7 @@ export default function Collaborer() {
           <ul>
             <li>Une seule interlocutrice pour toute l&apos;équipe</li>
             <li>Un devis selon le nombre de personnes et les prestations</li>
-            <li>Maquillage, gele, perruques le jour J</li>
+            <li>Maquillage, coiffure, gele, perruques le jour J</li>
           </ul>
           <a href="#ecrire" className="btn">Demander un devis <Arrow /></a>
         </article>
