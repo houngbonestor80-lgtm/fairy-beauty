@@ -53,10 +53,10 @@ export type Category = {
 // Photos /photos/* : images libres (Unsplash) en attendant les photos du salon.
 export const CATEGORIES: Record<string, Category> = {
   perruque: {
-    label: "Pose de perruque", image: "/realisations/v07.jpg", image2: "/realisations/v19.jpg",
-    line: "Posée au naturel, ajustée à votre visage.",
-    intro: "Une perruque bien posée, ça ne se voit pas : lace fondue, contour net, forme ajustée à votre visage. Germyne pose, coupe et met en forme votre perruque pour qu'elle tienne toute la fête.",
-    tips: ["Venez avec votre perruque : la pose se fait sur la vôtre.", "Dites si vous voulez la garder telle quelle ou la recouper et la remettre en forme.", "Cheveux tressés à plat ou bien plaqués avant de venir : la pose sera plus nette."],
+    label: "Pose de perruque", image: "/realisations/v16.jpg", image2: "/realisations/v19.jpg",
+    line: "Pose de perruque, boucles, chignons de mariée.",
+    intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la pose de perruque est la grande spécialité du salon.",
+    tips: ["Venez avec votre perruque ou vos mèches si vous les avez déjà.", "Pour un chignon de mariée, un essai quelques jours avant est conseillé.", "Cheveux propres et démêlés : on gagne du temps et la perruque tient mieux."],
     reels: "perruque",
   },
   maquillage: {
@@ -111,6 +111,7 @@ export const CATEGORIES: Record<string, Category> = {
 
 const raw: [string, string, string, string, number, boolean, number?, boolean?][] = [
   ["pose-perruque", "perruque", "Pose de perruque", "Pose, coupe et mise en forme de votre perruque.", 60, true, 7000, true],
+  ["chignon-mariee", "perruque", "Chignon de mariée", "Chignon travaillé, fleurs et accessoires. Essai conseillé.", 120, true, 25000, true],
   ["nettoyage-peau", "visage", "Nettoyage de peau", "Nettoyage en profondeur, gommage et masque adapté à votre peau.", 60, true, 10000, false],
   ["soin-anti-taches", "visage", "Soin anti-taches", "Soin ciblé pour unifier le teint.", 75, true, 15000, false],
   ["maquillage-naturel", "maquillage", "Maquillage naturel", "Teint frais, regard soigné, pour le quotidien ou un rendez-vous.", 45, true, 8000, false],

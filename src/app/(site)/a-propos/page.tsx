@@ -69,7 +69,7 @@ export default function About() {
           <li data-up>
             <span className="serif">01</span>
             <h3 className="serif">Le temps qu&apos;il faut</h3>
-            <p>On ne bâcle pas un maquillage de mariée. Chaque prestation a sa durée, et elle est respectée.</p>
+            <p>On ne bâcle pas un chignon de mariée. Chaque prestation a sa durée, et elle est respectée.</p>
           </li>
           <li data-up>
             <span className="serif">02</span>
@@ -108,7 +108,7 @@ export default function About() {
           </div>
           <Link className="btn ghost" href="/realisations">Toutes les réalisations <Arrow /></Link>
         </div>
-        <Reels items={pick("v01", "v04", "v10", "v21", "v14", "v22")} variant="strip" />
+        <Reels items={pick("v15", "v04", "v10", "v21", "v14", "v22")} variant="strip" />
       </section>
     </main>
   );

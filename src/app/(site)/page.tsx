@@ -63,7 +63,7 @@ export default async function Home() {
           </div>
           <Link className="btn ghost" href="/realisations">Voir tout le book <Arrow /></Link>
         </div>
-        <Reels items={pick("v19", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
+        <Reels items={pick("v16", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
       </section>
 
       {/* ---------- PRESTATIONS : cartes holographiques ---------- */}

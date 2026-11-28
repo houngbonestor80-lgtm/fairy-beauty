@@ -32,6 +32,7 @@ const v = (n: string, cat: RealCat, title: string): Realisation => ({
 });
 
 export const REALISATIONS: Realisation[] = [
+  v("16", "perruque", "Chignon de mariée"),
   v("03", "gele", "Gele fuchsia & éventail"),
   v("20", "maquillage", "Regard corail"),
   v("07", "perruque", "Carré bouclé bordeaux"),
@@ -41,6 +42,7 @@ export const REALISATIONS: Realisation[] = [
   v("17", "maquillage", "Glam rosé"),
   v("12", "gele", "Gele doré & éventail"),
   v("09", "perruque", "Carré cuivré"),
+  v("15", "perruque", "Chignon fleuri"),
   v("05", "gele", "Gele vert émeraude"),
   v("14", "maquillage", "Soirée turquoise"),
   v("10", "perruque", "Volume bouclé"),

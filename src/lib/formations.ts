@@ -74,7 +74,7 @@ export const FORMATIONS: Formation[] = [
       { title: "Nail art", text: "French, motifs, strass : créer des modèles qui se vendent." },
     ],
     outcomes: ["Faire une manucure et une pédicure complètes", "Poser et déposer du semi-permanent", "Réaliser une pose de faux ongles avec nail art"],
-    reels: ["v07", "v09", "v19", "v10"],
+    reels: ["v07", "v09", "v16", "v10"],
   },
   {
     slug: "nouage",
