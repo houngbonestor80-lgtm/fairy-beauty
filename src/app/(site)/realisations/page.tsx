@@ -6,8 +6,8 @@ import { waLink } from "@/lib/salon";
 
 export const metadata: Metadata = {
   title: "Réalisations · Fairy Beauty",
-  description: "Coiffures, geles et maquillages réalisés par Germyne au salon Fairy Beauty, à Hevié.",
-  openGraph: { images: ["/realisations/v16.jpg"] },
+  description: "Perruques, geles et maquillages réalisés par Germyne au salon Fairy Beauty, à Hevié.",
+  openGraph: { images: ["/realisations/v03.jpg"] },
 };
 
 export default function Page() {

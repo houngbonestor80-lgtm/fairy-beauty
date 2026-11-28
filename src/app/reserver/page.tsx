@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         side={
           <div className="rz-reels">
             <p className="label">Vu au salon</p>
-            <Reels items={pick("v15", "v21", "v14")} variant="mini" />
+            <Reels items={pick("v07", "v21", "v14")} variant="mini" />
             <Link href="/realisations" className="rz-more">Toutes les réalisations →</Link>
           </div>
         }

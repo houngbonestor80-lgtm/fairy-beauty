@@ -38,7 +38,7 @@ export default async function Home() {
           </h2>
           <p data-up>
             Chez Fairy Beauty, c&apos;est Germyne qui vous reçoit, du premier coup de pinceau à la dernière épingle du
-            gele. Coiffure, maquillage, nouage : elle fait tout elle-même, et elle le fait avec passion.
+            gele. Maquillage, nouage, pose de perruque : elle fait tout elle-même, et elle le fait avec passion.
           </p>
           <div className="founder-cta" data-up>
             <Link href="/a-propos" className="btn">Découvrir son histoire <Arrow /></Link>
@@ -63,7 +63,7 @@ export default async function Home() {
           </div>
           <Link className="btn ghost" href="/realisations">Voir tout le book <Arrow /></Link>
         </div>
-        <Reels items={pick("v16", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
+        <Reels items={pick("v19", "v03", "v20", "v07", "p01", "v12", "v17", "v09")} variant="strip" />
       </section>
 
       {/* ---------- PRESTATIONS : cartes holographiques ---------- */}

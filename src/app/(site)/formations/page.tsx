@@ -58,7 +58,7 @@ export default function Formations() {
             </h2>
           </div>
         </div>
-        <Reels items={pick("v20", "v12", "v16", "v17", "v03", "v07")} variant="strip" />
+        <Reels items={pick("v20", "v12", "v08", "v17", "v03", "v07")} variant="strip" />
       </section>
     </main>
   );

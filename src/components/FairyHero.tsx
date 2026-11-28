@@ -237,7 +237,7 @@ export default function FairyHero() {
         <h1 className="sr">Fairy Beauty, salon d&apos;esthétique à Hevié</h1>
         <div className="fh-tag">
           <small>Salon d&apos;esthétique · Hevié</small>
-          <p>Coiffure, maquillage, gele noués haut, soins et formations. Sur rendez-vous, 7 jours sur 7.</p>
+          <p>Maquillage, gele noués haut, pose de perruque, soins et formations. Sur rendez-vous, 7 jours sur 7.</p>
           <Link href="/reserver" className="btn">Réserver mon créneau <span className="arr">→</span></Link>
         </div>
         <p className="fh-claim serif">

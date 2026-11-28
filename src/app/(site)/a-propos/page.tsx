@@ -21,7 +21,7 @@ export default function About() {
       <PageHead
         kicker="À propos"
         lines={["Germyne,", <em key="e">la main derrière</em>, "Fairy Beauty."]}
-        lede="Esthéticienne, coiffeuse et maquilleuse : une passion devenue un salon, à Hevié."
+        lede="Esthéticienne et maquilleuse : une passion devenue un salon, à Hevié."
         image="/fondatrice/pied-nuit.jpg"
         imageAlt="Germyne, fondatrice de Fairy Beauty"
       />
@@ -32,8 +32,8 @@ export default function About() {
         </p>
         <div className="story-cols">
           <p data-up>
-            Germyne Reinarde Akoua Houngbo a toujours eu le goût du beau : un teint bien fait, une coiffure qui tient
-            toute la fête, un gele noué avec caractère. Cette passion, elle l&apos;a travaillée jusqu&apos;à en faire son
+            Germyne Reinarde Akoua Houngbo a toujours eu le goût du beau : un teint bien fait, une perruque posée
+            au naturel, un gele noué avec caractère. Cette passion, elle l&apos;a travaillée jusqu&apos;à en faire son
             métier.
           </p>
           <p data-up>
@@ -69,7 +69,7 @@ export default function About() {
           <li data-up>
             <span className="serif">01</span>
             <h3 className="serif">Le temps qu&apos;il faut</h3>
-            <p>On ne bâcle pas un chignon de mariée. Chaque prestation a sa durée, et elle est respectée.</p>
+            <p>On ne bâcle pas un maquillage de mariée. Chaque prestation a sa durée, et elle est respectée.</p>
           </li>
           <li data-up>
             <span className="serif">02</span>
@@ -108,7 +108,7 @@ export default function About() {
           </div>
           <Link className="btn ghost" href="/realisations">Toutes les réalisations <Arrow /></Link>
         </div>
-        <Reels items={pick("v15", "v04", "v10", "v21", "v14", "v22")} variant="strip" />
+        <Reels items={pick("v01", "v04", "v10", "v21", "v14", "v22")} variant="strip" />
       </section>
     </main>
   );

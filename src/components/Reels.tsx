@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { REAL_CATS, type RealCat, type Realisation } from "@/lib/realisations";
 
 const BOOK_SLUG: Record<RealCat, string> = {
-  coiffure: "coiffure-mise-en-plis",
+  perruque: "pose-perruque",
   gele: "gele-mariage",
   maquillage: "maquillage-soiree",
 };

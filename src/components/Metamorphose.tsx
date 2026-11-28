@@ -80,10 +80,10 @@ export default function Metamorphose() {
         <div className="meta-copy">
           <p className="kicker label">Métamorphose</p>
           <h2 className="big serif">
-            Elle arrive coiffée simple. <em>Elle repart en reine.</em>
+            Elle arrive au naturel. <em>Elle repart en reine.</em>
           </h2>
-          <p>Une cliente de Germyne, filmée au salon : du visage nu au chignon fleuri. Faites défiler pour voir la transformation.</p>
-          <Link href="/reserver?service=chignon-mariee" className="btn">Réserver ce chignon <span className="arr">→</span></Link>
+          <p>Une cliente de Germyne, filmée au salon : du visage nu au look de fête. Faites défiler pour voir la transformation.</p>
+          <Link href="/reserver?service=maquillage-mariage" className="btn">Réserver mon grand jour <span className="arr">→</span></Link>
         </div>
       </div>
     </section>
