@@ -3,7 +3,6 @@ import FairyHero from "@/components/FairyHero";
 import FounderVideo from "@/components/FounderVideo";
 import Lines from "@/components/Lines";
 import Manifesto from "@/components/Manifesto";
-import Enchantement from "@/components/Enchantement";
 import Metamorphose from "@/components/Metamorphose";
 import Reels from "@/components/Reels";
 import { getServices } from "@/lib/data";
@@ -92,8 +91,6 @@ export default async function Home() {
       </section>
 
       {/* ---------- FORMATIONS (aperçu) ---------- */}
-      <Enchantement />
-
       <section className="formation">
         <div>
           <p className="kicker label" style={{ color: "var(--gold-2)" }}>Formations</p>

@@ -876,24 +876,3 @@ html.menu-open { overflow: hidden; }
 .cform .tick input { width: 16px; height: 16px; padding: 0; box-shadow: none; flex: none; }
 .tick { white-space: nowrap; }
 
-/* ---------- Accueil : la fée, de la réservation au miroir ---------- */
-.en { padding-block: clamp(90px, 12vw, 160px); }
-.en-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(30px, 4vw, 50px); }
-.en-head h2 em { color: var(--gold-d); }
-.en-stage { border-radius: 22px; background: radial-gradient(120% 90% at 50% 0%, #fffdfb 0%, var(--blush-tint) 100%); border: 1px solid var(--line); overflow: hidden; }
-.en-stage svg { display: block; width: 100%; height: auto; }
-.en-t1 { font-size: 20px; }
-.en-t2 { font-family: var(--f-sans); font-size: 13px; font-weight: 600; }
-.en-sign { font-size: 26px; letter-spacing: -0.01em; }
-.en-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
-.en-steps li { display: flex; gap: 16px; padding-top: 18px; border-top: 2px solid var(--line); opacity: .45; transition: opacity .6s var(--ease), border-color .6s var(--ease); }
-.en-steps li.on { opacity: 1; border-color: var(--gold-d); }
-.en-num { font-size: 40px; line-height: 1; font-style: italic; color: var(--gold-d); }
-.en-steps b { display: block; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); margin-bottom: 6px; }
-.en-steps p { color: var(--soft); font-size: 15px; }
-.en-cta { margin-top: 36px; }
-@media (max-width: 760px) {
-  .en-steps { grid-template-columns: 1fr; gap: 6px; }
-  .en-steps li { padding: 14px 0 8px; }
-  .en-steps li:not(.on) p { display: none; }
-}
