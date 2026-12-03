@@ -716,7 +716,7 @@ html.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fhero { height: auto; } .fh-stage { position: relative; } .fh-claim { opacity: 1; position: relative; left: auto; bottom: auto; padding: 0 var(--pad) 60px; } .fh-claim .ln > span { transform: none; } }
 
 /* Passage nuit → jour */
-.day { position: relative; z-index: 5; background: var(--pearl); border-radius: 36px 36px 0 0; margin-top: -6vh; }
+.day { position: relative; z-index: 5; background: linear-gradient(to bottom, var(--pearl) 0, var(--pearl) 8vh, rgba(252,247,242,0) 22vh); border-radius: 36px 36px 0 0; margin-top: -6vh; }
 
 /* Cartes holographiques */
 [data-holo] { transform-style: preserve-3d; transition: transform .5s var(--ease), box-shadow .5s var(--ease); will-change: transform; }
@@ -895,3 +895,7 @@ html.menu-open .nav-bar { opacity: 0; }
   .meta-copy .big { font-size: clamp(26px, 2.9vw, 40px); }
   .meta-copy p { font-size: 15px; }
 }
+
+/* Halos de couleur au défilement (derrière le contenu) */
+.halos { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.halo { position: absolute; border-radius: 50%; opacity: 0; will-change: transform, opacity; mix-blend-mode: multiply; }
