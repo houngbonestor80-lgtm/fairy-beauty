@@ -114,6 +114,26 @@ export default async function Categorie({ params }: { params: Promise<{ categori
         </section>
       )}
 
+      {c.inspo && c.inspo.length > 0 && (
+        <section className="inspo wrap">
+          <div className="inspo-head">
+            <p className="kicker label">Inspirations</p>
+            <h2 className="big serif" data-reveal>
+              <Lines lines={["Des idées", <em key="e">pour votre look.</em>]} />
+            </h2>
+            <p data-up>Montrez-nous le style qui vous plaît : on l&apos;adapte à votre visage et à votre tenue.</p>
+          </div>
+          <div className={`inspo-grid n${c.inspo.length}`}>
+            {c.inspo.map((src, i) => (
+              <figure key={src} data-up style={{ ["--d" as string]: `${i * 80}ms` }}>
+                <img src={src} alt={`${c.label} : idée de style ${i + 1}`} loading="lazy" />
+              </figure>
+            ))}
+          </div>
+          <small className="inspo-note">Photos d&apos;illustration : les réalisations du salon sont dans le book.</small>
+        </section>
+      )}
+
       {reels.length > 0 && (
         <section className="gallery">
           <div className="gallery-head wrap">

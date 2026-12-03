@@ -92,7 +92,7 @@ export default function Collaborer() {
             <h2 className="big serif">Voilà le travail <em>de Germyne.</em></h2>
           </div>
         </div>
-        <Reels items={pick("v16", "v03", "v17", "v12", "v07", "v20")} variant="strip" />
+        <Reels items={pick("v27", "v16", "v03", "v17", "v12", "v07")} variant="strip" />
       </section>
     </main>
   );

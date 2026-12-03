@@ -37,6 +37,7 @@ export const REALISATIONS: Realisation[] = [
   v("20", "maquillage", "Regard corail"),
   v("07", "perruque", "Carré bouclé bordeaux"),
   { id: "p01", cat: "gele", title: "Gele violet & or", kind: "photo", poster: "/realisations/p01.jpg" },
+  v("27", "gele", "Cortège en gele assortis"),
   v("04", "gele", "Gele noir et blanc"),
   v("08", "perruque", "Ondulations & baby hair"),
   v("17", "maquillage", "Glam rosé"),

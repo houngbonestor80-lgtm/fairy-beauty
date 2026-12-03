@@ -49,6 +49,8 @@ export type Category = {
   tips: string[];
   /** catégorie de réalisations à montrer sur la page (vidéos du salon) */
   reels?: "perruque" | "gele" | "maquillage";
+  /** photos d'inspiration (libres de droits, pas des réalisations du salon) */
+  inspo?: string[];
   /** grande photo mise en avant (facultative) */
   feature?: { image: string; title: string; em: string; text: string };
 };
@@ -57,6 +59,7 @@ export type Category = {
 export const CATEGORIES: Record<string, Category> = {
   perruque: {
     label: "Perruques", image: "/photos/perruque.jpg", image2: "/photos/perruque-2.jpg",
+    inspo: ["/photos/inspi/perruque-1.jpg", "/photos/inspi/perruque-2.jpg", "/photos/inspi/perruque-3.jpg"],
     line: "Confection, pose, mise en plis, chignons de mariée.",
     intro: "Perruque posée au naturel, boucles qui tiennent toute la fête, chignon de mariée travaillé fleur par fleur : la perruque est la grande spécialité du salon, de la confection à la pose.",
     tips: ["Venez avec votre perruque ou vos mèches si vous les avez déjà.", "Pour un chignon de mariée, un essai quelques jours avant est conseillé.", "Cheveux propres et démêlés : on gagne du temps et la perruque tient mieux."],
@@ -64,6 +67,7 @@ export const CATEGORIES: Record<string, Category> = {
   },
   maquillage: {
     label: "Maquillage", image: "/photos/maquillage.jpg", image2: "/photos/palette.jpg",
+    inspo: ["/photos/inspi/maquillage-1.jpg", "/photos/inspi/maquillage-2.jpg", "/photos/inspi/maquillage-3.jpg"],
     feature: { image: "/photos/maquillage-glam.jpg", title: "Un regard", em: "qui ne passe pas inaperçu.", text: "Teint lumineux, regard travaillé, lèvres glossy : le maquillage glam, pour les soirées, les shootings et les grands jours." },
     line: "Du naturel au glam, pour chaque grand jour.",
     intro: "Un teint qui sublime les peaux noires et métisses, un regard travaillé, une tenue qui résiste à la chaleur et à la danse.",
@@ -72,6 +76,7 @@ export const CATEGORIES: Record<string, Category> = {
   },
   foulard: {
     label: "Nouage de gele", image: "/realisations/p01.jpg", image2: "/photos/foulard.jpg",
+    inspo: ["/photos/inspi/foulard-1.jpg", "/photos/inspi/foulard-2.jpg", "/photos/inspi/foulard-3.jpg", "/photos/inspi/foulard-4.jpg"],
     line: "Gele et foulards noués pour vos cérémonies.",
     intro: "Le gele, c'est la signature d'une tenue de fête. Germyne le noue haut, net et solide, en accord avec votre tissu et votre visage.",
     tips: ["Apportez votre gele bien repassé.", "Coiffez-vous avant : le gele se pose sur une base nette.", "Pour un mariage, réservez tôt le matin."],
@@ -79,18 +84,21 @@ export const CATEGORIES: Record<string, Category> = {
   },
   visage: {
     label: "Soins du visage", image: "/photos/visage.jpg", image2: "/photos/visage-2.jpg",
+    inspo: ["/photos/inspi/visage-1.jpg", "/photos/inspi/visage-2.jpg", "/photos/inspi/visage-3.jpg"],
     line: "Une peau nette, un teint qui respire.",
     intro: "Nettoyage en profondeur, gommage doux et masque adapté : une heure pour retrouver une peau nette et un teint uniforme.",
     tips: ["Évitez le gommage maison 48 h avant le soin.", "Signalez toute allergie ou traitement en cours.", "Un soin par mois suffit pour garder le résultat."],
   },
   ongles: {
     label: "Mains & pieds", image: "/photos/ongles.jpg", image2: "/photos/ongles-2.jpg",
+    inspo: ["/photos/inspi/ongles-1.jpg", "/photos/inspi/ongles-2.jpg", "/photos/inspi/ongles-3.jpg", "/photos/inspi/ongles-4.jpg"],
     line: "French, nail art, pédicure : le détail qui change tout.",
     intro: "Manucure, pose de faux ongles, nail art sur mesure et pédicure complète : des mains et des pieds soignés jusqu'au bout des ongles.",
     tips: ["Apportez une photo du modèle d'ongles que vous voulez.", "Le semi-permanent tient deux à trois semaines.", "Pour la pédicure, venez en sandales."],
   },
   regard: {
     label: "Cils & sourcils", image: "/photos/regard.jpg", image2: "/photos/regard-2.jpg",
+    inspo: ["/photos/inspi/regard-1.jpg", "/photos/inspi/regard-2.jpg", "/photos/inspi/regard-3.jpg"],
     line: "Cils et sourcils redessinés.",
     intro: "Extensions de cils posées cil à cil et sourcils restructurés : le regard est net, même sans maquillage.",
     tips: ["Venez sans mascara pour une pose de cils.", "Évitez l'eau sur les cils pendant 24 h.", "Un remplissage toutes les trois semaines."],

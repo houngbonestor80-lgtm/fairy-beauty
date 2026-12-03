@@ -939,3 +939,23 @@ html.menu-open .nav-bar { opacity: 0; }
 .et-calc { grid-area: calc; font-size: 14px; color: var(--soft); }
 .et-total { grid-area: total; font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); font-style: italic; color: var(--gold-d); white-space: nowrap; }
 @media (max-width: 520px) { .entry-totals a { grid-template-areas: "name" "calc" "total"; grid-template-columns: 1fr; } }
+
+/* Inspirations (photos libres) sur les pages de prestation */
+.inspo { padding-bottom: clamp(70px, 10vw, 130px); }
+.inspo-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 60px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.inspo-head .kicker { grid-column: 1 / -1; }
+.inspo-head h2 em { color: var(--gold-d); }
+.inspo-head p:last-child { color: var(--soft); max-width: 40ch; justify-self: end; }
+.inspo-grid { display: grid; gap: 14px; grid-template-columns: repeat(var(--n, 3), 1fr); }
+.inspo-grid.n4 { --n: 4; }
+.inspo-grid figure { overflow: hidden; border-radius: 14px; aspect-ratio: 3/4; background: var(--blush-tint); }
+.inspo-grid figure:nth-child(even) { transform: translateY(28px); }
+.inspo-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.inspo-grid figure:hover img, .inspo-grid figure.is-on img { transform: scale(1.06); }
+.inspo-note { display: block; margin-top: 46px; font-size: 13px; color: var(--soft); }
+@media (max-width: 860px) {
+  .inspo-head { grid-template-columns: 1fr; } .inspo-head p:last-child { justify-self: start; }
+  .inspo-grid, .inspo-grid.n4 { grid-template-columns: repeat(2, 1fr); }
+  .inspo-grid.n3 figure:first-child { grid-column: 1 / -1; aspect-ratio: 4/3; }
+  .inspo-grid figure:nth-child(even) { transform: none; }
+}
