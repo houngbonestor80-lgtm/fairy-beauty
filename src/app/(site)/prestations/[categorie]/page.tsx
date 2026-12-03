@@ -99,6 +99,21 @@ export default async function Categorie({ params }: { params: Promise<{ categori
         </div>
       </section>
 
+      {c.feature && (
+        <section className="feat wrap">
+          <figure className="feat-img" data-up>
+            <img src={c.feature.image} alt={`${c.label} : ${c.feature.title} ${c.feature.em}`} loading="lazy" />
+          </figure>
+          <div className="feat-text">
+            <p className="kicker label">{c.label}</p>
+            <h2 className="big serif" data-reveal>
+              <Lines lines={[c.feature.title, <em key="e">{c.feature.em}</em>]} />
+            </h2>
+            <p data-up>{c.feature.text}</p>
+          </div>
+        </section>
+      )}
+
       {reels.length > 0 && (
         <section className="gallery">
           <div className="gallery-head wrap">

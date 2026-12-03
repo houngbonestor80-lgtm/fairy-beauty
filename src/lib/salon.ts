@@ -49,6 +49,8 @@ export type Category = {
   tips: string[];
   /** catégorie de réalisations à montrer sur la page (vidéos du salon) */
   reels?: "perruque" | "gele" | "maquillage";
+  /** grande photo mise en avant (facultative) */
+  feature?: { image: string; title: string; em: string; text: string };
 };
 
 // Photos /photos/* : images libres (Unsplash) en attendant les photos du salon.
@@ -62,6 +64,7 @@ export const CATEGORIES: Record<string, Category> = {
   },
   maquillage: {
     label: "Maquillage", image: "/photos/maquillage.jpg", image2: "/photos/palette.jpg",
+    feature: { image: "/photos/maquillage-glam.jpg", title: "Un regard", em: "qui ne passe pas inaperçu.", text: "Teint lumineux, regard travaillé, lèvres glossy : le maquillage glam, pour les soirées, les shootings et les grands jours." },
     line: "Du naturel au glam, pour chaque grand jour.",
     intro: "Un teint qui sublime les peaux noires et métisses, un regard travaillé, une tenue qui résiste à la chaleur et à la danse.",
     tips: ["Arrivez le visage propre, sans crème grasse.", "Montrez une photo de la tenue : on accorde les couleurs.", "Pour la mariée, prévoyez l'essai une à deux semaines avant."],
