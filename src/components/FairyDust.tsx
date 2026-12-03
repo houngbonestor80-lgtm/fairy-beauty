@@ -103,6 +103,29 @@ export default function FairyDust() {
     };
     if (fine) window.addEventListener("pointermove", onMove, { passive: true });
 
+    // Écran tactile : un appui fait jaillir les paillettes, le doigt laisse une traînée
+    const MAGIC = ".btn, .reel, [data-dust], .index-list a, .plist a, [data-holo], .chip, .cat, .fcard";
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t || !(e.target as HTMLElement | null)?.closest?.(MAGIC)) return;
+      for (let i = 0; i < 16; i++) spawn(t.clientX + (Math.random() - 0.5) * 16, t.clientY + (Math.random() - 0.5) * 16, 1.4);
+      kick();
+    };
+    let lastT = 0;
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      const now = performance.now();
+      if (now - lastT < 40) return;
+      lastT = now;
+      spawn(t.clientX, t.clientY, 0.6);
+      kick();
+    };
+    if (!fine) {
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: true });
+    }
+
     // Suspension dans le hero (quand il est visible)
     let timer = 0;
     const hero = document.querySelector<HTMLElement>(".hero-stage");
@@ -120,7 +143,7 @@ export default function FairyDust() {
         const x = r.left + Math.random() * r.width * 1.6 - r.width * 0.3;
         const y = r.top + r.height * (0.2 + Math.random() * 0.9);
         spawn(x, y, 0.4);
-      }, fine ? 90 : 160);
+      }, 90);
     }
 
     // À l'arrivée sur une page : la poussière s'envole du titre
@@ -138,6 +161,8 @@ export default function FairyDust() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
       io?.disconnect();
       clearInterval(timer);
     };
