@@ -928,3 +928,14 @@ html.menu-open .nav-bar { opacity: 0; }
 .feat-text h2 em { color: var(--gold-d); }
 .feat-text p:last-child { color: var(--soft); font-size: 18px; max-width: 44ch; margin-top: 20px; }
 @media (max-width: 860px) { .feat { grid-template-columns: 1fr; } .feat-img { max-width: 460px; width: 100%; justify-self: center; } }
+
+/* À prévoir : coût total par formule */
+.entry-totals > .label { color: var(--gold-d); margin-bottom: 14px; }
+.entry-totals ul { list-style: none; border-top: 1px solid var(--line); }
+.entry-totals li { border-bottom: 1px solid var(--line); }
+.entry-totals a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name total" "calc total"; gap: 4px 20px; align-items: center; padding: 22px 0; transition: padding .5s var(--ease); }
+.entry-totals a:hover, .entry-totals a.is-on { padding-left: 12px; }
+.et-name { grid-area: name; font-size: clamp(22px, 2.2vw, 30px); }
+.et-calc { grid-area: calc; font-size: 14px; color: var(--soft); }
+.et-total { grid-area: total; font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); font-style: italic; color: var(--gold-d); white-space: nowrap; }
+@media (max-width: 520px) { .entry-totals a { grid-template-areas: "name" "calc" "total"; grid-template-columns: 1fr; } }

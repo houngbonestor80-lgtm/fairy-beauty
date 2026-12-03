@@ -28,6 +28,8 @@ export type Formation = {
   image2: string;
   duration: string;
   price: string;
+  /** prix chiffré, pour additionner les frais */
+  amount: number;
   /** modules du programme ; `added` = modules en plus par rapport à la formule précédente */
   program: Module[];
   added: string[];
@@ -38,16 +40,8 @@ export type Formation = {
 
 /** Frais d'attestation, en plus du prix de la formation */
 export const ATTESTATION_FEE = "50 000 F CFA";
+export const ATTESTATION_AMOUNT = 50000;
 export const CERTIFICATE = "Attestation de formation";
-
-/** À apporter à l'entrée en formation */
-export const ENTRY_ITEMS: string[] = [
-  "Riz : 5 kg",
-  "Gin Royal : 1",
-  "Sucrerie : 1",
-  "Eau : 1",
-  "Pour le mannequin : un pagne et des boucles d'oreilles",
-];
 
 export const FORMATIONS: Formation[] = [
   {
@@ -63,6 +57,7 @@ export const FORMATIONS: Formation[] = [
     image2: "/photos/pinceaux.jpg",
     duration: "3 mois",
     price: "100 000 F CFA",
+    amount: 100000,
     program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pediManu],
     added: [],
     outcomes: ["Maquiller et nouer un gele", "Poser des faux cils, en direct et en détaillé", "Faire des soins du visage, une pédicure et une manucure"],
@@ -81,6 +76,7 @@ export const FORMATIONS: Formation[] = [
     image2: "/photos/ongles.jpg",
     duration: "6 mois",
     price: "150 000 F CFA",
+    amount: 150000,
     program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pedicure, M.manucure, M.onglerie],
     added: ["Onglerie"],
     outcomes: ["Tout ce qu'on apprend en 3 mois", "Poser des faux ongles et faire du nail art", "Proposer une carte de soins complète"],
@@ -99,6 +95,7 @@ export const FORMATIONS: Formation[] = [
     image2: "/photos/perruque-2.jpg",
     duration: "1 an",
     price: "200 000 F CFA",
+    amount: 200000,
     program: [M.maquillage, M.foulard, M.cilsDirect, M.cilsDetail, M.perruquerie, M.visage, M.pedicure, M.manucure, M.onglerie, M.sourcils, M.posePerruque, M.chignons],
     added: ["Teinture des sourcils", "Pose de perruques", "Chignons événementiels"],
     outcomes: ["Tout ce qu'on apprend en 6 mois", "Poser une perruque et réaliser un chignon de mariée", "Ouvrir ton salon avec une carte complète"],
