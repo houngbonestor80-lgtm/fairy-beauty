@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import Certificates from "@/components/Certificates";
 import FounderVideo from "@/components/FounderVideo";
@@ -8,10 +9,7 @@ import Reels from "@/components/Reels";
 import { CERTIFICATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
 
-export const metadata: Metadata = {
-  title: "À propos · Fairy Beauty",
-  description: "Germyne, esthéticienne passionnée, fondatrice du salon Fairy Beauty à Hevié.",
-};
+export const metadata: Metadata = share("a-propos", "À propos · Fairy Beauty", "Germyne, esthéticienne passionnée, fondatrice du salon Fairy Beauty à Hevié.");
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
 

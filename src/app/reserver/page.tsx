@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import { getHours, getServices } from "@/lib/data";
 import { CATEGORIES } from "@/lib/salon";
@@ -7,7 +8,7 @@ import { pick } from "@/lib/realisations";
 import Booking from "./Booking";
 import "./reserver.css";
 
-export const metadata: Metadata = { title: "Réserver · Fairy Beauty" };
+export const metadata: Metadata = share("reserver", "Réserver · Fairy Beauty", "Choisissez la prestation, le jour et l'heure : réservez votre rendez-vous au salon Fairy Beauty à Hevié. Vous payez au salon.");
 export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ service?: string }> }) {

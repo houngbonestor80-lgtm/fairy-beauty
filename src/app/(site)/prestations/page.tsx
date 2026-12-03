@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
@@ -7,10 +8,7 @@ import { getServices } from "@/lib/data";
 import { pick } from "@/lib/realisations";
 import { CATEGORIES, formatPrice } from "@/lib/salon";
 
-export const metadata: Metadata = {
-  title: "Prestations · Fairy Beauty",
-  description: "Maquillage, gele, perruques, soins du visage et du corps, ongles, cils : toutes les prestations du salon Fairy Beauty à Hevié.",
-};
+export const metadata: Metadata = share("prestations", "Prestations · Fairy Beauty", "Maquillage, gele, perruques, soins du visage et du corps, ongles, cils : toutes les prestations du salon Fairy Beauty à Hevié.");
 export const revalidate = 300;
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import Lines from "@/components/Lines";
 import Reels from "@/components/Reels";
@@ -6,10 +7,7 @@ import { pick } from "@/lib/realisations";
 import { SALON, waLink } from "@/lib/salon";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact · Fairy Beauty",
-  description: "Réservez, écrivez sur WhatsApp ou appelez Fairy Beauty, quartier Allansankomey à Hevié. Ouvert tous les jours de 8h à 20h. +229 01 53 04 29 05.",
-};
+export const metadata: Metadata = share("contact", "Contact · Fairy Beauty", "Réservez, écrivez sur WhatsApp ou appelez Fairy Beauty, quartier Allansankomey à Hevié. Ouvert tous les jours de 8h à 20h. +229 01 53 04 29 05.");
 
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Allansankomey+Hevi%C3%A9+B%C3%A9nin";
 const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`;

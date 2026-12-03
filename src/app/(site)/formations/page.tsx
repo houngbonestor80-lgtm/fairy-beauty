@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
@@ -7,10 +8,7 @@ import EntryList from "@/components/EntryList";
 import { ATTESTATION_FEE, FORMATIONS } from "@/lib/formations";
 import { pick } from "@/lib/realisations";
 
-export const metadata: Metadata = {
-  title: "Formations · Fairy Beauty",
-  description: "Formations de 3 mois, 6 mois et 1 an au salon Fairy Beauty à Hevié : maquillage, foulard, faux cils, perruquerie, soins, onglerie, chignons.",
-};
+export const metadata: Metadata = share("formations", "Formations · Fairy Beauty", "Formations de 3 mois, 6 mois et 1 an au salon Fairy Beauty à Hevié : maquillage, foulard, faux cils, perruquerie, soins, onglerie, chignons.");
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
 

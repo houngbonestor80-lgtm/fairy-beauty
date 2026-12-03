@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import Reels from "@/components/Reels";
 import { REALISATIONS } from "@/lib/realisations";
 import { waLink } from "@/lib/salon";
 
-export const metadata: Metadata = {
-  title: "Réalisations · Fairy Beauty",
-  description: "Perruques, geles et maquillages réalisés par Germyne au salon Fairy Beauty, à Hevié.",
-  openGraph: { images: ["/realisations/p01.jpg"] },
-};
+export const metadata: Metadata = share("realisations", "Réalisations · Fairy Beauty", "Perruques, geles et maquillages réalisés par Germyne au salon Fairy Beauty, à Hevié.");
 
 export default function Page() {
   const videos = REALISATIONS.filter((r) => r.kind === "video").length;

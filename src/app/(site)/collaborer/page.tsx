@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Lines from "@/components/Lines";
 import PageHead from "@/components/PageHead";
 import Reels from "@/components/Reels";
 import { pick } from "@/lib/realisations";
 import CollabForm from "./CollabForm";
 
-export const metadata: Metadata = {
-  title: "Collaborer · Fairy Beauty",
-  description: "Maquilleuses, coiffeuses, spécialistes du gele, des perruques ou des ongles : rejoignez l'équipe Fairy Beauty sur les grands événements. Organisateurs et entreprises : confiez-nous la beauté de votre événement.",
-};
+export const metadata: Metadata = share("collaborer", "Collaborer · Fairy Beauty", "Maquilleuses, coiffeuses, spécialistes du gele, des perruques ou des ongles : rejoignez l'équipe Fairy Beauty sur les grands événements. Organisateurs et entreprises : confiez-nous la beauté de votre événement.");
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
 

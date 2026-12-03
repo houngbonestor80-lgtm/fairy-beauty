@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Lines from "@/components/Lines";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ categorie
   const { categorie } = await params;
   const c = CATEGORIES[categorie];
   if (!c) return {};
-  return { title: `${c.label} · Fairy Beauty`, description: c.intro, openGraph: { images: [c.image] } };
+  return share(categorie === "formation" ? "formations" : `prestation-${categorie}`, `${c.label} · Fairy Beauty`, c.intro);
 }
 
 const Arrow = () => <span className="arr" aria-hidden>→</span>;
