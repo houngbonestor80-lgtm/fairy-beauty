@@ -46,8 +46,8 @@ export default async function Home() {
         </div>
         <div className="founder-collage">
           <FounderVideo className="fc-video" />
-          <figure className="fc-a" data-speed="-6"><img src="/fondatrice/portrait.jpg" alt="Portrait de Germyne" loading="lazy" /></figure>
-          <figure className="fc-b" data-speed="8"><img src="/fondatrice/pied-jardin.jpg" alt="Germyne en tenue wax et gele" loading="lazy" /></figure>
+          <figure className="fc-a" data-speed="-3"><img src="/fondatrice/portrait.jpg" alt="Portrait de Germyne" loading="lazy" /></figure>
+          <figure className="fc-b" data-speed="3"><img src="/fondatrice/pied-jardin.jpg" alt="Germyne en tenue wax et gele" loading="lazy" /></figure>
           <span className="fc-tag serif" aria-hidden>Germyne</span>
         </div>
       </section>

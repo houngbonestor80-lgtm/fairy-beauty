@@ -23,19 +23,42 @@ export default function Metamorphose() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       v.loop = true;
+      v.src = "/realisations/metamorphose.mp4";
       v.play().catch(() => {});
       return;
     }
 
-    // iOS : il faut « débloquer » la vidéo une fois avant de pouvoir la positionner
-    const unlock = () => v.play().then(() => v.pause()).catch(() => {});
-    unlock();
+    // La vidéo est chargée en entier (en mémoire) avant d'arriver sur la section :
+    // sur téléphone, positionner une vidéo pas encore téléchargée la laisse figée.
+    const SRC = "/realisations/metamorphose.mp4";
+    let url = "";
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      fetch(SRC)
+        .then((r) => (r.ok ? r.blob() : Promise.reject()))
+        .then((b) => { url = URL.createObjectURL(b); v.src = url; v.load(); })
+        .catch(() => { v.src = SRC; v.load(); });
+    };
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); near.disconnect(); } }, { rootMargin: "150% 0px" });
+    near.observe(el);
+
+    // iOS : la vidéo doit avoir été « lancée » une fois pour afficher l'image demandée
+    let unlocked = false;
+    const unlock = () => {
+      if (unlocked || !v.src) return;
+      unlocked = true;
+      v.play().then(() => v.pause()).catch(() => { unlocked = false; });
+    };
+    v.addEventListener("loadeddata", unlock);
+    window.addEventListener("touchstart", unlock, { passive: true });
 
     let target = 0;
     let raf = 0;
     const seek = () => {
       raf = 0;
-      if (!v.duration) return;
+      if (!v.duration || v.readyState < 1) return;
       const t = target * (v.duration - 0.05);
       if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
     };
@@ -52,9 +75,14 @@ export default function Metamorphose() {
         if (!raf) raf = requestAnimationFrame(seek);
       },
     });
+    v.addEventListener("loadedmetadata", () => { if (!raf) raf = requestAnimationFrame(seek); });
     return () => {
       st.kill();
       cancelAnimationFrame(raf);
+      near.disconnect();
+      v.removeEventListener("loadeddata", unlock);
+      window.removeEventListener("touchstart", unlock);
+      if (url) URL.revokeObjectURL(url);
     };
   }, []);
 
@@ -69,11 +97,10 @@ export default function Metamorphose() {
         <div className="meta-frame">
           <video
             ref={vid}
-            src="/realisations/metamorphose.mp4"
             poster="/realisations/metamorphose.jpg"
             muted
             playsInline
-            preload="auto"
+            preload="none"
           />
           <span className="meta-bar"><i ref={bar} /></span>
         </div>
