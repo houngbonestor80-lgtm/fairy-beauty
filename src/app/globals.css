@@ -354,11 +354,31 @@ section { position: relative; }
 .mmenu { position: fixed; inset: 0; z-index: 55; background: var(--wine); color: var(--cream); padding: 110px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between;
   clip-path: circle(0 at calc(100% - var(--pad) - 22px) 34px); transition: clip-path .8s var(--ease); pointer-events: none; }
 .mmenu.open { clip-path: circle(150% at calc(100% - var(--pad) - 22px) 34px); pointer-events: auto; }
-.mmenu ul { list-style: none; }
-.mmenu li { overflow: hidden; }
-.mmenu a { display: block; font-family: var(--f-display); font-size: clamp(40px, 11vw, 64px); line-height: 1.1; letter-spacing: -0.02em; transform: translateY(100%); transition: transform .7s var(--ease); transition-delay: calc(var(--i) * 50ms); }
+.mmenu { overflow: hidden; justify-content: flex-start; gap: 0; padding-top: 96px;
+  background: radial-gradient(120% 70% at 100% 0%, #9b2a4b 0%, transparent 60%), radial-gradient(90% 60% at 0% 100%, #4a1226 0%, transparent 70%), var(--wine); }
+.mm-glow { position: absolute; width: 70vmax; height: 70vmax; right: -30vmax; top: -30vmax; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(232,190,120,.22), transparent); animation: mmGlow 7s ease-in-out infinite alternate; }
+@keyframes mmGlow { to { transform: translate(-6vmax, 8vmax) scale(1.1); } }
+.mm-mark { position: absolute; right: -4vw; bottom: 10vh; font-size: 34vw; font-style: italic; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(243,233,220,.10); pointer-events: none; white-space: nowrap; }
+.mm-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #f1d9a8; }
+.mm-stars path { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mmenu.open .mm-stars path { animation: mmTwinkle 2.6s ease-in-out infinite; }
+@keyframes mmTwinkle { 0%, 100% { opacity: 0; } 50% { opacity: .9; } }
+.mm-kicker { color: var(--gold-2); margin-bottom: 18px; position: relative; opacity: 0; transition: opacity .6s .25s; }
+.mmenu.open .mm-kicker { opacity: 1; }
+.mmenu ul { list-style: none; position: relative; border-top: 1px solid rgba(243,233,220,.16); }
+.mmenu li { overflow: hidden; border-bottom: 1px solid rgba(243,233,220,.16); }
+.mmenu a { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; font-family: var(--f-display); font-size: clamp(30px, 8.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; transform: translateY(100%); transition: transform .7s var(--ease), color .3s; transition-delay: calc(var(--i) * 50ms); }
+.mmenu a small { font-family: var(--f-display); font-style: italic; font-size: 14px; color: var(--gold-2); min-width: 22px; }
+.mmenu a.on span { font-style: italic; background: var(--nacre); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nacre 9s linear infinite; padding-right: .08em; }
 .mmenu.open a { transform: none; transition-delay: calc(200ms + var(--i) * 50ms); }
+.mm-foot { position: relative; margin-top: auto; display: grid; gap: 16px; opacity: 0; transform: translateY(20px); transition: opacity .7s .55s var(--ease), transform .7s .55s var(--ease); }
+.mmenu.open .mm-foot { opacity: 1; transform: none; }
+.mm-book { --bg: var(--pearl); --fg: var(--ink); justify-content: center; width: 100%; padding: 16px 22px; }
+.mm-links { display: flex; gap: 22px; font-size: 15px; font-weight: 600; }
+.mmenu .mm-links a { display: inline; padding: 0; font-family: var(--f-sans); font-size: 15px; transform: none; border-bottom: 1px solid rgba(243,233,220,.4); }
 .mmenu p { font-size: 13px; color: var(--gold-2); }
+@media (max-height: 640px) { .mmenu a { font-size: clamp(24px, 6.8vw, 40px); padding: 5px 0; } .mm-mark { display: none; } }
 html.menu-open { overflow: hidden; }
 @media (max-width: 960px) { .burger { display: block; } }
 
@@ -899,3 +919,4 @@ html.menu-open .nav-bar { opacity: 0; }
 /* Halos de couleur au défilement (derrière le contenu) */
 .halos { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .halo { position: absolute; border-radius: 50%; opacity: 0; will-change: transform, opacity; mix-blend-mode: multiply; }
+.mmenu .mm-book { display: flex; align-items: center; font-family: var(--f-sans); font-size: 15px; line-height: 1; letter-spacing: 0; transform: none; padding: 18px 22px; }
