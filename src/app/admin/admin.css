@@ -156,3 +156,6 @@ body:has(.ad)::after, body:has(.ad-login)::after { display: none; }
 .ad-nav a[href="/admin/nouveau"] { color: #e8c47c; font-weight: 600; }
 .ad-nav a[href="/admin/nouveau"].on { color: var(--ink); }
 .ad-logo { white-space: nowrap; }
+.ad-note { font-size: 14px; color: var(--mut); line-height: 1.5; }
+.ad-link { justify-self: center; font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.ad-link:hover { color: var(--wine); }

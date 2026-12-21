@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import "../admin.css";
@@ -48,6 +49,7 @@ export default function Login() {
         </label>
         {err && <p className="ad-err">{err}</p>}
         <button className="ad-btn" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
+        <Link href="/admin/login/oubli" className="ad-link">Mot de passe oublié ?</Link>
       </form>
     </main>
   );
