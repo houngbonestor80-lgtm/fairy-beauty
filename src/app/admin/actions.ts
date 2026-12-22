@@ -157,3 +157,10 @@ export async function revokeAccess(fd: FormData) {
   await db.rpc("revoke_admin", { p_user: String(fd.get("user")) });
   revalidatePath("/admin/acces");
 }
+
+export async function deleteBooking(fd: FormData) {
+  if (DEMO) return;
+  const db = await sb();
+  await db.from("bookings").delete().eq("id", String(fd.get("id")));
+  revalidatePath("/admin", "layout");
+}

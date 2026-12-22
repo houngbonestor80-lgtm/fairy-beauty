@@ -1,6 +1,7 @@
 import { type Booking } from "@/lib/data";
 import { hhmm, longDate } from "@/lib/time";
 import { setStatus } from "../actions";
+import DeleteBooking from "./DeleteBooking";
 
 export const STATUS_LABEL: Record<Booking["status"], string> = {
   pending: "À confirmer",
@@ -55,6 +56,7 @@ export default function BookingRow({ b, showDate }: { b: Booking; showDate?: boo
             <Btn id={b.id} status="cancelled" kind="no">Annuler</Btn>
           </>
         )}
+        <DeleteBooking id={b.id} name={b.client_name} when={when} />
       </div>
     </li>
   );
