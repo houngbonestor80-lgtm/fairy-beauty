@@ -54,7 +54,7 @@ export default function NouveauMotDePasse() {
           Fairy <em>Beauty</em>
         </p>
         <h1>Nouveau mot de passe</h1>
-        {ready === null && <p className="ad-note">Vérification du lien…</p>}
+        {ready === null && <p className="ad-hint">Vérification du lien…</p>}
         {ready === false && (
           <>
             <p className="ad-err">Ce lien n&apos;est plus valable ou a été ouvert dans un autre navigateur.</p>

@@ -134,3 +134,26 @@ export async function createBookingAdmin(_: NewBookingState, fd: FormData): Prom
   revalidatePath("/admin", "layout");
   return { ok: true, ref: data.ref };
 }
+
+export async function createInvitation(fd: FormData) {
+  if (DEMO) return;
+  const email = String(fd.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+  const db = await sb();
+  await db.from("invitations").insert({ email });
+  revalidatePath("/admin/acces");
+}
+
+export async function deleteInvitation(fd: FormData) {
+  if (DEMO) return;
+  const db = await sb();
+  await db.from("invitations").delete().eq("token", String(fd.get("token")));
+  revalidatePath("/admin/acces");
+}
+
+export async function revokeAccess(fd: FormData) {
+  if (DEMO) return;
+  const db = await sb();
+  await db.rpc("revoke_admin", { p_user: String(fd.get("user")) });
+  revalidatePath("/admin/acces");
+}

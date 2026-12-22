@@ -12,6 +12,7 @@ const LINKS = [
   ["/admin/statistiques", "Statistiques"],
   ["/admin/prestations", "Prestations & prix"],
   ["/admin/horaires", "Horaires & fermetures"],
+  ["/admin/acces", "Accès"],
 ];
 
 export default function Nav() {

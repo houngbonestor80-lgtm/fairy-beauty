@@ -31,13 +31,13 @@ export default function MotDePasseOublie() {
         </p>
         <h1>Mot de passe oublié</h1>
         {sent ? (
-          <p className="ad-note">
+          <p className="ad-hint">
             Si cette adresse a un compte, un e-mail vient de partir. Ouvrez le lien qu&apos;il contient
             sur cet appareil, dans ce navigateur, pour choisir un nouveau mot de passe.
           </p>
         ) : (
           <>
-            <p className="ad-note">Entrez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+            <p className="ad-hint">Entrez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
             <label>
               <span>E-mail</span>
               <input name="email" type="email" required autoComplete="email" />

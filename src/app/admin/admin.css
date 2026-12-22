@@ -156,6 +156,12 @@ body:has(.ad)::after, body:has(.ad-login)::after { display: none; }
 .ad-nav a[href="/admin/nouveau"] { color: #e8c47c; font-weight: 600; }
 .ad-nav a[href="/admin/nouveau"].on { color: var(--ink); }
 .ad-logo { white-space: nowrap; }
-.ad-note { font-size: 14px; color: var(--mut); line-height: 1.5; }
+.ad-hint { font-size: 14px; color: var(--mut); line-height: 1.5; }
 .ad-link { justify-self: center; font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
 .ad-link:hover { color: var(--wine); }
+.ad-copy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ad-copy input { flex: 1 1 260px; font-size: 13px; padding: 9px 10px; border: 1px solid var(--bd); border-radius: 8px; background: #faf7f3; }
+.ad-people { list-style: none; display: grid; gap: 8px; }
+.ad-people li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--bd); border-radius: 8px; }
+.ad-people small { display: block; color: var(--mut); font-size: 12px; margin-top: 2px; }
+.ad-people .act { display: flex; gap: 6px; flex-wrap: wrap; }
